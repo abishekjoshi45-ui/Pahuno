@@ -1,0 +1,43 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Manrope", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-forest: #123D32;
+  --color-forest-hover: #0E3027;
+  --color-champagne: #D4B477;
+  --color-ivory: #FAF7F0;
+  --color-charcoal: #171717;
+  --color-sand: #E7E3DB;
+  --color-success: #238B57;
+  --color-warning: #D97706;
+  --color-danger: #DC2626;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, .font-editorial {
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Print optimization for QR cards and Guest Folio Invoices */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #171717 !important;
+  }
+}

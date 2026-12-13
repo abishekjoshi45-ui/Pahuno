@@ -1,0 +1,6 @@
+{
+  "name": "PAHUNO — Hospitality, Reimagined",
+  "description": "The free all-in-one AI hospitality platform from Nepal connecting hotels, guests, digital room concierge, kitchen operations, and travel experiences.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,2214 @@
+PAHUNO — COMPLETE AI HOSPITALITY PLATFORM DEVELOPMENT MASTER PROMPT
+
+1. Project objective
+
+Act as an expert full-stack developer, senior UI/UX designer, SaaS architect, hospitality industry specialist, database engineer and AI integration engineer.
+
+Build a complete, fully functional, production-oriented hospitality technology platform named PAHUNO (पाहुनो).
+
+PAHUNO is a Nepal-origin hospitality startup designed to serve hotels, resorts, homestays, guesthouses, restaurants, travelers and tourism businesses internationally.
+
+Combine the functionality of modern hotel management software, digital guest concierge platforms, direct booking engines and travel marketplaces into one integrated ecosystem.
+
+Do not simply create a beautiful frontend or static website. Build a functional full-stack application with real authentication, database persistence, secure backend functions, working business logic, real-time communication and correctly connected modules.
+
+The platform must be completely free for users at launch.
+
+2. Brand identity
+
+Brand name: PAHUNO
+
+Nepali name: पाहुनो
+
+Tagline: Hospitality, Reimagined.
+
+Brand positioning: The intelligent, all-in-one hospitality platform.
+
+Brand personality:
+
+* Premium.
+* Welcoming.
+* Trustworthy.
+* Modern.
+* Minimalist.
+* International.
+* Inspired by Nepali hospitality.
+
+Primary market: Nepal.
+
+Future market: Worldwide.
+
+Default currency: NPR.
+
+Default timezone: Asia/Kathmandu.
+
+Create the following interconnected products under the same brand:
+
+* PAHUNO Guest — Digital guest services.
+* PAHUNO AI — Intelligent concierge.
+* PAHUNO OS — Hotel management system.
+* PAHUNO Staff — Employee operations.
+* PAHUNO Stay — Hotel booking marketplace.
+* PAHUNO Travel — Tours and experiences.
+* PAHUNO Kitchen — Restaurant and kitchen operations.
+
+All products must share one consistent design system and connected database.
+
+3. Free-first business model
+
+This is extremely important.
+
+At launch, every core feature must be available free of charge.
+
+* Free hotel registration.
+* Free guest registration.
+* Free hotel management dashboard.
+* Free digital menus.
+* Free room QR codes.
+* Free hotel website.
+* Free room reservations.
+* Free staff management.
+* Free guest requests.
+* Free housekeeping management.
+* Free basic AI concierge usage.
+* Free inventory management.
+* Free hotel marketplace listings.
+* Zero platform commission on direct hotel bookings.
+
+Do not force users to enter payment information.
+
+Do not include paid subscription checkout during the initial launch.
+
+Do not display artificial locked features, upgrade popups or mandatory premium plans.
+
+Create a backend feature entitlement architecture that allows future optional premium plans without requiring a complete platform rewrite.
+
+Include configurable AI usage limits, fair usage controls, storage limits and abuse prevention to protect operating costs.
+
+All limitations must be clearly communicated.
+
+Never describe third-party AI services, hosting or external infrastructure as unlimited and permanently free.
+
+4. Premium UI/UX design
+
+Design the website to feel like a professionally funded international hospitality technology startup.
+
+Use Airbnb, Linear, Stripe, Apple and modern luxury hotel websites as general design inspiration without copying their branding.
+
+Avoid generic AI-generated website layouts.
+
+Color palette
+
+Primary forest green: #123D32
+
+Champagne gold: #D4B477
+
+Ivory white: #FAF7F0
+
+Charcoal black: #171717
+
+Secondary neutral: #E7E3DB
+
+Success green: #238B57
+
+Warning amber: #D97706
+
+Error red: #DC2626
+
+Create accessible color combinations for all components.
+
+Typography
+
+* Use Geist or Inter for dashboard interfaces.
+* Use Manrope for modern headings.
+* Use an elegant serif font selectively for hospitality marketing headlines.
+* Use Noto Sans Devanagari for Nepali text.
+* Maintain excellent readability across desktop and mobile.
+
+Design rules
+
+* Clean editorial layouts.
+* Premium hospitality photography.
+* Consistent spacing.
+* Natural colors.
+* Beautiful typography hierarchy.
+* Responsive navigation.
+* Smooth micro-interactions.
+* Subtle hover effects.
+* Professional iconography.
+* Well-designed data tables.
+* Beautiful charts.
+* Elegant buttons.
+* Accessible forms.
+* Skeleton loaders.
+* Helpful empty states.
+* Toast notifications.
+* Smooth modal transitions.
+* Consistent component styling.
+* Fully responsive mobile, tablet and desktop layouts.
+* Light and dark dashboard themes.
+
+Avoid excessive gradients, excessive glassmorphism, generic robot illustrations, oversized cards, unnecessary animations and cluttered layouts.
+
+The public website should feel luxurious and welcoming.
+
+The management dashboard should feel professional, efficient and functional.
+
+The guest application should be extremely simple to use.
+
+5. Technology architecture
+
+Use:
+
+* React.
+* TypeScript.
+* Vite.
+* Tailwind CSS.
+* Shadcn UI.
+* Lucide Icons.
+* Framer Motion.
+* React Router.
+* TanStack Query.
+* React Hook Form.
+* Zod validation.
+* Recharts.
+* Supabase or Lovable Cloud for backend infrastructure.
+* PostgreSQL database.
+* Supabase Auth or equivalent supported authentication.
+* Supabase Storage.
+* Supabase Realtime.
+* Supabase Edge Functions for secure backend integrations.
+* PostgreSQL pgvector for AI knowledge retrieval where available.
+* Gemini API or configurable compatible AI provider.
+* Web Speech API for supported browser voice functionality.
+* Optional LiveKit integration for advanced real-time voice.
+* Open-source QR code generation.
+* Leaflet with an appropriately licensed map tile provider.
+* Web Push notifications.
+* Progressive Web App architecture.
+
+Keep API credentials and confidential information on the server.
+
+Use reusable components, clean architecture and maintainable source code.
+
+Do not hardcode hotel data, users, analytics, reservations or guest requests.
+
+Use the connected backend as the source of truth.
+
+6. Public marketing website
+
+Create a beautiful public-facing website.
+
+Navigation
+
+Include:
+
+* PAHUNO logo.
+* Home.
+* Explore Hotels.
+* For Hotels.
+* Features.
+* How It Works.
+* About.
+* Help Center.
+* Sign In.
+* Register Your Hotel.
+
+Hero section
+
+Headline:
+
+A better welcome. A smarter stay.
+
+Subheadline:
+
+The free all-in-one hospitality platform connecting hotels, guests and unforgettable travel experiences.
+
+Primary CTA:
+
+Register Your Hotel — Free
+
+Secondary CTA:
+
+Explore Stays
+
+Include a premium hospitality photograph showing a beautiful, welcoming hotel environment.
+
+Add a sophisticated product preview demonstrating the guest application, AI concierge and hotel management dashboard.
+
+Display clear messaging:
+
+* Free to get started.
+* No credit card required.
+* Zero platform commission on direct bookings.
+* No application download required for guests.
+
+Landing page sections
+
+Build:
+
+* Hero section.
+* Hotel search experience.
+* Featured verified hotels.
+* Platform overview.
+* AI concierge demonstration.
+* Guest experience demonstration.
+* Hotel management features.
+* Benefits for hotels.
+* Benefits for travelers.
+* How PAHUNO works.
+* Room QR code demonstration.
+* Mobile application preview.
+* Free platform explanation.
+* Hospitality business categories.
+* Frequently asked questions.
+* Hotel registration CTA.
+* Professional footer.
+
+Do not fabricate hotel partnerships, customer testimonials, awards, ratings or usage statistics.
+
+Only feature genuine registered hotels or clearly labeled demonstration content.
+
+7. Authentication and account management
+
+Implement complete authentication.
+
+Support:
+
+* Email and password registration.
+* Google login when OAuth is configured.
+* Email verification.
+* Secure login.
+* Logout.
+* Forgot password.
+* Password reset.
+* Session persistence.
+* Profile editing.
+* Account deletion.
+* Protected routes.
+* Invitation-based staff registration.
+
+Create account roles:
+
+1. Platform super administrator.
+2. Hotel owner.
+3. Hotel manager.
+4. Receptionist.
+5. Housekeeping staff.
+6. Kitchen staff.
+7. Restaurant staff.
+8. Maintenance staff.
+9. Accountant.
+10. Travel partner.
+11. Guest.
+
+Implement permissions on the backend, not only through frontend visibility.
+
+Support one owner managing multiple properties.
+
+Guests should not need to create an account to view public hotel information, digital menus or general hotel FAQs.
+
+Require appropriate stay verification before allowing room-specific requests, charges or access to private guest information.
+
+8. Hotel onboarding
+
+Create a professional multi-step hotel onboarding wizard.
+
+Step 1: Property information.
+
+Collect:
+
+* Hotel name.
+* Property type.
+* Business registration details where required.
+* Owner name.
+* Contact number.
+* Email address.
+* Country.
+* Province.
+* District.
+* Municipality.
+* Address.
+* Map location.
+
+Step 2: Hotel branding.
+
+* Upload logo.
+* Cover image.
+* Property gallery.
+* Brand colors.
+* Hotel description.
+
+Step 3: Hotel facilities.
+
+* Wi-Fi.
+* Restaurant.
+* Swimming pool.
+* Parking.
+* Spa.
+* Gym.
+* Air conditioning.
+* Airport transfer.
+* Conference facilities.
+* Other facilities.
+
+Step 4: Rooms.
+
+* Number of floors.
+* Room numbers.
+* Room types.
+* Room photos.
+* Bed configurations.
+* Maximum guests.
+* Room amenities.
+* Nightly rates.
+
+Step 5: Guest services.
+
+* Housekeeping.
+* Food ordering.
+* Laundry.
+* Transportation.
+* Maintenance.
+* Additional amenities.
+
+Step 6: AI concierge configuration.
+
+Step 7: Staff invitations.
+
+Step 8: Generate hotel website and room QR codes.
+
+Save progress automatically.
+
+Allow incomplete steps to be resumed later.
+
+Create a hotel verification workflow for the platform administrator.
+
+Unverified properties must not be presented as verified.
+
+9. Hotel management dashboard
+
+Create a professional management dashboard with sidebar navigation.
+
+Sidebar:
+
+* Overview.
+* Reservations.
+* Calendar.
+* Rooms.
+* Guests.
+* Check-in / Checkout.
+* Guest Requests.
+* Housekeeping.
+* Restaurant.
+* Kitchen.
+* Inventory.
+* Maintenance.
+* Staff.
+* Expenses.
+* Billing.
+* Reports.
+* AI Concierge.
+* Knowledge Base.
+* Hotel Website.
+* QR Codes.
+* Reviews.
+* Notifications.
+* Settings.
+* Help Center.
+
+Dashboard metrics must come from actual database records.
+
+Include:
+
+* Total rooms.
+* Available rooms.
+* Occupied rooms.
+* Upcoming arrivals.
+* Upcoming departures.
+* Pending reservations.
+* Active guest requests.
+* Pending housekeeping tasks.
+* Active food orders.
+* Monthly revenue.
+* Monthly expenses.
+* Occupancy percentage.
+* Average daily room rate.
+* Guest satisfaction.
+* Average service response time.
+
+Provide interactive date filters, charts, recent activity, quick actions and department summaries.
+
+Calculate hospitality metrics correctly from room inventory, reservations and transaction records.
+
+Do not use fake live statistics.
+
+10. Complete room management system
+
+Allow hotel managers to:
+
+* Create room categories.
+* Add rooms individually.
+* Bulk-create rooms.
+* Edit room information.
+* Upload room photos.
+* Set nightly pricing.
+* Set room capacity.
+* Configure amenities.
+* Manage room availability.
+* Generate unique QR codes.
+* Block rooms for maintenance.
+* Archive rooms.
+
+Room statuses:
+
+* Available.
+* Reserved.
+* Occupied.
+* Dirty.
+* Cleaning.
+* Inspected.
+* Maintenance.
+* Out of service.
+
+Keep occupancy status and housekeeping status logically separate so a room can be occupied and also require cleaning.
+
+Use consistent visual status indicators.
+
+Prevent booking unavailable or out-of-service rooms.
+
+11. Reservation management
+
+Build a complete booking engine.
+
+Support:
+
+* Manual reservations.
+* Website reservations.
+* Walk-in guests.
+* Telephone reservations entered by staff.
+* Group bookings.
+* Multiple-room bookings.
+* Individual guest bookings.
+* Future external booking integrations.
+
+Reservation information:
+
+* Reservation ID.
+* Guest name.
+* Contact information.
+* Number of guests.
+* Room category.
+* Assigned room.
+* Arrival date.
+* Departure date.
+* Number of nights.
+* Price per night.
+* Discounts.
+* Applicable taxes.
+* Total amount.
+* Payment status.
+* Booking source.
+* Special requests.
+
+Reservation statuses:
+
+* Pending.
+* Confirmed.
+* Checked in.
+* Checked out.
+* Cancelled.
+* No show.
+
+Create a visual booking calendar with daily, weekly and monthly views.
+
+Support reservation editing, cancellation, room reassignment and date changes.
+
+Prevent double bookings using transactional database operations and availability validation.
+
+Use temporary reservation holds with expiration where required.
+
+Do not rely only on frontend availability checks.
+
+12. Free hotel website builder
+
+Automatically create a professional public website for every registered hotel.
+
+URL structure:
+
+/hotel/property-slug
+
+Each property website must include:
+
+* Hotel logo.
+* Cover image.
+* Professional gallery.
+* Hotel description.
+* Room categories.
+* Room photos.
+* Nightly pricing.
+* Availability search.
+* Hotel facilities.
+* Hotel policies.
+* Restaurant information.
+* Contact information.
+* Location map.
+* Genuine guest reviews.
+* AI hotel concierge.
+* Direct reservation form.
+
+Allow hotel owners to customize:
+
+* Property name.
+* Description.
+* Photos.
+* Brand colors.
+* Website theme.
+* Contact details.
+* Facilities.
+* Check-in and checkout times.
+* Cancellation policy.
+* Booking terms.
+* Published or unpublished status.
+
+Create SEO-friendly page titles, metadata and social sharing previews.
+
+Provide a unique shareable hotel website link.
+
+Include multiple professional website templates.
+
+All standard website templates must be free at launch.
+
+13. Public hotel marketplace
+
+Build PAHUNO Stay, a public accommodation discovery platform.
+
+Allow travelers to search registered and published hotels.
+
+Search fields:
+
+* Destination.
+* Check-in date.
+* Checkout date.
+* Number of adults.
+* Number of children.
+* Number of rooms.
+
+Filters:
+
+* Price range.
+* Property type.
+* Location.
+* Guest rating.
+* Hotel facilities.
+* Room availability.
+* Breakfast included.
+* Parking.
+* Wi-Fi.
+* Family-friendly.
+* Pet-friendly where applicable.
+
+Property types:
+
+* Hotel.
+* Resort.
+* Homestay.
+* Hostel.
+* Guesthouse.
+* Boutique hotel.
+* Villa.
+* Lodge.
+* Apartment.
+
+Create list and map views.
+
+Include hotel comparison, saved properties, property detail pages and booking confirmation.
+
+Sort results by relevant, transparent criteria.
+
+Do not scrape hotel listings without permission.
+
+Do not create fabricated reviews or room availability.
+
+Show actual inventory and published prices.
+
+Initially support Nepal but design the database for international expansion.
+
+14. Digital check-in
+
+Build a secure digital check-in process.
+
+Guests can access check-in through a reservation confirmation link or hotel-provided access link.
+
+Allow guests to:
+
+* Confirm reservation details.
+* Enter required personal details.
+* Add accompanying guests.
+* Submit identification documents only where legally necessary.
+* Review hotel policies.
+* Provide required consent.
+* Enter estimated arrival time.
+* Submit special requests.
+
+Hotel staff must review and approve the check-in when needed.
+
+Store identity documents privately with strict access permissions and retention limits.
+
+Do not require unnecessary personal documents.
+
+Do not expose identity documents through room QR codes or public booking links.
+
+15. Digital checkout
+
+Allow verified in-house guests to:
+
+* Request checkout.
+* Review room charges.
+* Review food orders.
+* Review laundry charges.
+* Review additional services.
+* Request final invoice.
+* Report billing discrepancies.
+* Submit guest feedback.
+
+Hotel staff must confirm final charges and complete checkout.
+
+Automatically update room occupancy and create a housekeeping task after checkout.
+
+Do not automatically collect payments unless a verified payment integration is configured.
+
+16. Room-specific QR code system
+
+Generate a unique printable QR code for every hotel room.
+
+Each QR code should direct guests to a property-branded guest portal.
+
+Example:
+
+/guest/property-slug/room-token
+
+Create:
+
+* Individual QR code generation.
+* Bulk QR code generation.
+* QR download as PNG.
+* Printable PDF QR cards.
+* Hotel logo placement.
+* Room number labels.
+* Custom card colors.
+* QR code preview.
+* QR replacement.
+* QR deactivation.
+
+Printable card text:
+
+Welcome to our hotel.
+
+Scan for instant service.
+
+Powered by PAHUNO.
+
+Do not encode personal guest information into QR codes.
+
+A permanent room QR code should only provide public room-related context.
+
+Require an active stay access token, guest verification or staff-approved session before submitting sensitive requests or billable orders.
+
+Rotate stay-specific access credentials after checkout.
+
+17. Mobile-first guest application
+
+This is one of the most important parts of PAHUNO.
+
+Create a luxury hotel guest interface optimized for smartphones.
+
+Guests must be able to use it without downloading an application.
+
+Guest home screen:
+
+* Hotel logo.
+* Welcome message.
+* Room information after verification.
+* Language selector.
+* Hotel cover image.
+* AI concierge voice button.
+* AI chat button.
+* Frequently used service shortcuts.
+* Active request status.
+* Important hotel announcements.
+
+Guest navigation:
+
+* Home.
+* Services.
+* Dining.
+* Explore.
+* My Requests.
+
+Create service shortcuts:
+
+* Order Food.
+* Drinking Water.
+* Extra Towels.
+* Room Cleaning.
+* Laundry.
+* Maintenance.
+* Wi-Fi.
+* Taxi.
+* Airport Pickup.
+* Spa.
+* Wake-up Request.
+* Late Checkout.
+* Room Upgrade.
+* Contact Reception.
+* Emergency Assistance.
+
+Use large touch-friendly controls.
+
+Minimize unnecessary forms.
+
+Provide clear confirmation before submitting any billable service.
+
+18. Intelligent AI concierge
+
+Create PAHUNO AI, a real multilingual hotel concierge.
+
+The AI must answer questions using approved hotel-specific information.
+
+Supported languages should include:
+
+* Nepali.
+* English.
+* Hindi.
+* Chinese.
+* Japanese.
+* Korean.
+* French.
+* German.
+* Spanish.
+* Arabic.
+
+Actual language capabilities depend on the configured AI and speech provider.
+
+The AI should understand questions such as:
+
+* What is the Wi-Fi password?
+* When is breakfast served?
+* Can I get two extra towels?
+* Please clean my room.
+* Order one chicken momo and a coffee.
+* Arrange a taxi for tomorrow morning.
+* What are the nearby tourist attractions?
+* Can I check out two hours later?
+* How much does airport transportation cost?
+
+AI behavior:
+
+* Friendly and professional.
+* Concise and helpful.
+* Automatically detect the guest’s preferred language when reliable.
+* Respond in the guest’s language.
+* Use verified hotel information.
+* Ask clarification when necessary.
+* Never invent prices, availability or policies.
+* Never make unsupported booking promises.
+* Clearly distinguish requests from confirmed bookings.
+* Escalate complicated requests to hotel staff.
+* Avoid disclosing private guest or business information.
+
+Connect the AI to secure backend tools.
+
+Available AI tools:
+
+* Get hotel information.
+* Get hotel facilities.
+* Get restaurant menu.
+* Get current menu item prices.
+* Create service request.
+* Check request status.
+* Create food order after guest confirmation.
+* Request taxi.
+* Request housekeeping.
+* Request maintenance.
+* Request late checkout.
+* Request staff assistance.
+* Retrieve authorized guest stay information.
+
+Validate every AI tool execution on the backend.
+
+AI must not bypass permissions or access unrelated hotel data.
+
+19. Free AI voice assistant
+
+Implement browser-based voice interaction.
+
+Do not require telephone integration.
+
+Initial implementation:
+
+* Microphone input.
+* Browser speech recognition where supported.
+* Secure AI backend request.
+* AI response text.
+* Browser text-to-speech where supported.
+* Visible conversation transcript.
+* Manual text input fallback.
+
+Voice interface states:
+
+* Ready.
+* Listening.
+* Processing.
+* Speaking.
+* Microphone unavailable.
+* Voice unsupported.
+* Connection error.
+
+Include a beautiful animated waveform that responds to actual audio activity.
+
+Provide:
+
+* Start conversation.
+* Stop conversation.
+* Mute.
+* Voice language selection.
+* Text fallback.
+* Repeat response.
+* Clear conversation.
+
+Browser speech recognition and speech synthesis availability varies across devices and languages.
+
+Do not promise natural Nepali speech on unsupported browsers.
+
+Create optional adapters for Azure Speech, Google Speech or LiveKit when external credentials and infrastructure are configured.
+
+Do not simulate real voice interactions.
+
+Keep basic text concierge available when voice features are unsupported or usage limits are reached.
+
+20. Hotel AI knowledge base
+
+Create a configurable knowledge base for each hotel.
+
+Hotel managers can add:
+
+* Hotel policies.
+* Wi-Fi information.
+* Check-in times.
+* Checkout times.
+* Restaurant hours.
+* Breakfast information.
+* Hotel facilities.
+* Transportation prices.
+* Spa services.
+* Room service information.
+* Emergency contacts.
+* Local recommendations.
+* Frequently asked questions.
+
+Support:
+
+* Manual text.
+* FAQ editor.
+* PDF upload.
+* Text document upload.
+* Website information import where authorized.
+* Document extraction.
+* Knowledge search.
+* Document indexing.
+* Update history.
+* Document deletion.
+
+Implement tenant-isolated retrieval.
+
+Only retrieve information belonging to the correct hotel.
+
+Use secure document processing and file validation.
+
+Protect the AI from instructions embedded in untrusted documents.
+
+Include a hotel owner AI testing playground.
+
+21. Real-time multilingual translation
+
+When a guest submits a request in another language:
+
+1. Preserve the original guest message.
+2. Translate it into the staff member’s preferred language.
+3. Display both original and translated messages.
+4. Allow hotel staff to respond.
+5. Translate the response into the guest’s language.
+
+Example:
+
+Japanese guest requests extra towels.
+
+The hotel employee receives the request in Nepali.
+
+The employee responds in Nepali.
+
+The guest receives the response in Japanese.
+
+Clearly label machine translations.
+
+Allow manual correction.
+
+Do not expose confidential information to translation providers unnecessarily.
+
+22. Guest service request management
+
+Create a complete real-time request management system.
+
+Request categories:
+
+* Housekeeping.
+* Drinking water.
+* Extra towels.
+* Toiletries.
+* Laundry.
+* Maintenance.
+* Food and beverages.
+* Transportation.
+* Reception.
+* Wake-up requests.
+* Other assistance.
+
+Request information:
+
+* Request ID.
+* Property.
+* Room.
+* Active stay.
+* Guest message.
+* Translated message.
+* Category.
+* Priority.
+* Assigned department.
+* Assigned staff member.
+* Requested time.
+* Status.
+* Completion time.
+* Guest feedback.
+
+Request statuses:
+
+* New.
+* Accepted.
+* In progress.
+* Completed.
+* Cancelled.
+* Rejected.
+
+Automatically notify the correct department.
+
+Prevent duplicate submissions where possible.
+
+Allow guests to track request progress in real time.
+
+Allow hotel managers to escalate overdue requests.
+
+23. Restaurant and digital menu
+
+Build a complete restaurant management module.
+
+Hotel managers can create:
+
+* Menu categories.
+* Food items.
+* Beverage items.
+* Item photos.
+* Descriptions.
+* Prices.
+* Portion options.
+* Add-ons.
+* Dietary information.
+* Allergen information.
+* Availability.
+* Preparation time.
+* Restaurant opening hours.
+
+Guest menu features:
+
+* Search.
+* Category filters.
+* Vegetarian filter.
+* Vegan filter.
+* Dietary preferences.
+* Food item details.
+* Quantity selection.
+* Add to cart.
+* Special instructions.
+* Order summary.
+* Confirm order.
+
+Display all prices transparently.
+
+Include taxes and service charges where applicable.
+
+Do not guarantee allergen-free food based solely on AI recommendations.
+
+Provide a clear way to contact restaurant staff about allergies.
+
+Support room service and restaurant table ordering through separate QR contexts.
+
+24. Food ordering system
+
+Create a complete food order workflow.
+
+Guest selects items.
+
+Backend validates current prices, availability, property, room access and ordering hours.
+
+Guest reviews and confirms the order.
+
+Kitchen receives the order in real time.
+
+Kitchen updates status.
+
+Guest receives status updates.
+
+Order statuses:
+
+* Pending.
+* Accepted.
+* Preparing.
+* Ready.
+* Out for delivery.
+* Delivered.
+* Cancelled.
+
+Allow staff to:
+
+* Accept or reject orders.
+* Update estimated preparation time.
+* Mark items unavailable.
+* Assign delivery.
+* Add authorized order adjustments.
+* Record cancellation reasons.
+* Generate order receipts.
+
+Support:
+
+* Cash payment.
+* Payment at reception.
+* Authorized room billing.
+* Optional online payment integrations later.
+
+Store actual order line items, prices and taxes at the time of purchase.
+
+Do not recalculate historical orders using changed menu prices.
+
+25. Kitchen display system
+
+Create PAHUNO Kitchen.
+
+Design a dedicated full-screen kitchen dashboard optimized for tablets.
+
+Include:
+
+* Incoming orders.
+* Accepted orders.
+* Preparing orders.
+* Ready orders.
+* Order timers.
+* Special instructions.
+* Dietary and allergen notices.
+* Room numbers.
+* Table numbers.
+* Item quantities.
+* Order priority.
+
+Use actual real-time database events.
+
+Allow staff to update orders with minimal clicks.
+
+Include optional sound notifications when browser permissions allow.
+
+26. Housekeeping management
+
+Build a complete housekeeping dashboard.
+
+Display rooms by:
+
+* Dirty.
+* Cleaning.
+* Ready for inspection.
+* Clean.
+* Occupied with cleaning requested.
+* Do not disturb.
+* Maintenance required.
+
+Create automatic cleaning tasks after checkout.
+
+Allow managers to:
+
+* Assign housekeeping staff.
+* Set cleaning priority.
+* Monitor task progress.
+* Add inspection checklists.
+* Schedule deep cleaning.
+* Record missing items.
+* Record housekeeping notes.
+* Monitor completion times.
+
+Respect guest privacy and do-not-disturb status.
+
+Allow staff to report maintenance problems from housekeeping tasks.
+
+27. Maintenance management
+
+Allow guests and staff to report:
+
+* Air conditioner problems.
+* Electrical problems.
+* Water leakage.
+* Wi-Fi problems.
+* Bathroom problems.
+* Door or lock problems.
+* Furniture damage.
+* Other maintenance issues.
+
+Support:
+
+* Description.
+* Photo upload.
+* Priority.
+* Assigned technician.
+* Estimated resolution.
+* Repair notes.
+* Maintenance history.
+* Status updates.
+
+Allow managers to mark affected rooms out of service.
+
+Automatically prevent unavailable rooms from being booked.
+
+For urgent safety issues, show direct contact options for hotel staff and local emergency services rather than relying only on AI.
+
+28. Staff management
+
+Create PAHUNO Staff.
+
+Hotel owners can:
+
+* Invite staff members.
+* Assign roles.
+* Assign departments.
+* Configure permissions.
+* Enable or disable accounts.
+* Set work schedules.
+* Assign tasks.
+* Review operational performance.
+* Manage shift handovers.
+
+Staff mobile dashboard:
+
+* My Tasks.
+* New Requests.
+* Active Tasks.
+* Completed Tasks.
+* Notifications.
+* My Schedule.
+* Profile.
+
+Support secure role-based access.
+
+Housekeeping staff should not access private financial records.
+
+Kitchen staff should not access guest identity documents.
+
+Only authorized managers should see sensitive operational information.
+
+29. Inventory management
+
+Build a complete inventory system.
+
+Track:
+
+* Housekeeping supplies.
+* Toiletries.
+* Restaurant ingredients.
+* Beverages.
+* Cleaning products.
+* Linen.
+* Towels.
+* Maintenance supplies.
+* Other hotel assets.
+
+Features:
+
+* Product categories.
+* Stock quantities.
+* Units of measurement.
+* Stock-in transactions.
+* Stock-out transactions.
+* Supplier records.
+* Purchase prices.
+* Low-stock alerts.
+* Expiry dates where relevant.
+* Damaged inventory.
+* Stock adjustments.
+* Inventory valuation.
+* Inventory transaction history.
+
+Support ingredient-based deduction through configured recipes.
+
+Prevent negative stock where inappropriate.
+
+Use database transactions to maintain stock consistency.
+
+30. Expenses and financial management
+
+Create an operational finance dashboard.
+
+Allow hotel owners to record:
+
+* Room revenue.
+* Restaurant revenue.
+* Laundry revenue.
+* Transportation revenue.
+* Additional service revenue.
+* Salaries.
+* Electricity expenses.
+* Water expenses.
+* Internet expenses.
+* Supplier payments.
+* Maintenance expenses.
+* Other operational expenses.
+
+Include:
+
+* Income and expense reports.
+* Cash flow overview.
+* Revenue by department.
+* Daily revenue.
+* Monthly revenue.
+* Outstanding balances.
+* Downloadable reports.
+* Expense receipt upload.
+
+Use actual recorded transactions.
+
+Use accurate fixed-precision monetary values.
+
+Clearly distinguish revenue, expenses, estimated profit and outstanding receivables.
+
+Do not claim to provide certified accounting or tax compliance without appropriate verification.
+
+31. Digital billing and invoices
+
+Create a unified guest folio.
+
+A folio can include:
+
+* Room charges.
+* Food orders.
+* Laundry.
+* Transportation.
+* Spa services.
+* Other authorized charges.
+* Discounts.
+* Applicable taxes.
+* Payments.
+* Outstanding balance.
+
+Allow authorized staff to:
+
+* Review charges.
+* Add manual charges with audit records.
+* Correct charges.
+* Record cash payments.
+* Record bank transfers.
+* Record external digital payments.
+* Generate printable invoices.
+* Download PDF invoices.
+* Mark invoices paid after verification.
+
+Support hotel-specific invoice information and currency.
+
+Do not mark an invoice paid based only on a payment screenshot.
+
+Nepal-specific tax invoice requirements must be reviewed before claiming legal compliance.
+
+32. Transportation and local services
+
+Allow hotels to configure approved service providers.
+
+Service categories:
+
+* Airport pickup.
+* Airport drop-off.
+* Local taxi.
+* Car rental.
+* Bike rental.
+* Tourist vehicle.
+* Bus arrangements.
+* Local guides.
+
+Guests can submit:
+
+* Pickup location.
+* Destination.
+* Date.
+* Time.
+* Number of passengers.
+* Luggage information.
+* Special requirements.
+
+Display configured prices or clearly label quotation requests.
+
+Bookings must remain pending until confirmed by the appropriate service provider.
+
+Do not fabricate transportation availability.
+
+33. PAHUNO Travel
+
+Build a dedicated travel and experiences module.
+
+Allow approved hotels and tourism partners to publish:
+
+* City tours.
+* Trekking packages.
+* Sightseeing.
+* Cultural experiences.
+* Adventure activities.
+* Local food experiences.
+* Guided tours.
+* Airport transportation.
+
+Each listing includes:
+
+* Title.
+* Description.
+* Photos.
+* Destination.
+* Duration.
+* Price.
+* Availability.
+* Provider details.
+* Requirements.
+* Cancellation policy.
+* Safety information.
+* Booking request.
+
+Create provider verification and moderation workflows.
+
+Only publish legitimate, approved listings.
+
+Initial marketplace listings and booking requests must be free of PAHUNO commission.
+
+Build optional future commission architecture without activating it at launch.
+
+34. AI travel planner
+
+Allow guests to generate personalized travel itineraries.
+
+Inputs:
+
+* Destination.
+* Travel dates.
+* Number of travelers.
+* Budget.
+* Interests.
+* Preferred pace.
+* Transportation preferences.
+
+Generate:
+
+* Daily itinerary.
+* Suggested attractions.
+* Estimated travel times when reliable.
+* Suggested activities.
+* Food recommendations.
+* Hotel-approved experiences.
+* Estimated expenses.
+
+Use verified or appropriately sourced destination information.
+
+Do not invent real businesses, opening hours, prices or activity availability.
+
+Clearly distinguish suggestions from confirmed reservations.
+
+Allow travelers to save and share itineraries.
+
+35. Guest reviews and feedback
+
+Allow verified guests to submit reviews.
+
+Review categories:
+
+* Cleanliness.
+* Staff service.
+* Room comfort.
+* Food quality.
+* Facilities.
+* Value for money.
+* Overall experience.
+
+Include:
+
+* Star rating.
+* Written feedback.
+* Optional approved photos.
+* Hotel response.
+* Verified stay indicator.
+* Review reporting.
+* Moderation.
+
+Create private complaint submission for guests who need assistance during their stay.
+
+AI feedback analysis should identify common issues, recurring complaints and possible improvements.
+
+Never generate fake reviews.
+
+Prevent hotel managers from silently manipulating legitimate public ratings.
+
+36. Notifications
+
+Build a real notification system.
+
+Notification types:
+
+* New reservation.
+* Reservation cancellation.
+* Upcoming arrival.
+* Checkout request.
+* New service request.
+* Assigned task.
+* New food order.
+* Food order status update.
+* Maintenance request.
+* Low inventory.
+* Guest complaint.
+* New review.
+* Transportation request.
+* Platform announcement.
+
+Support:
+
+* In-app notifications.
+* Real-time updates.
+* Browser push notifications when permitted.
+* Optional email notifications when configured.
+* Notification preferences.
+* Mark as read.
+* Unread notification counter.
+
+Keep in-app notifications functional even without external email or push providers.
+
+Do not display a false notification delivery success.
+
+37. Hotel reports and analytics
+
+Generate real analytics for:
+
+* Room occupancy.
+* Reservation trends.
+* Booking sources.
+* Monthly revenue.
+* Average daily rate.
+* Revenue per available room.
+* Restaurant sales.
+* Best-selling menu items.
+* Guest service requests.
+* Average response time.
+* Housekeeping completion.
+* Maintenance frequency.
+* Inventory usage.
+* Guest satisfaction.
+* AI concierge usage.
+* Staff operational performance.
+
+Support:
+
+* Date filtering.
+* Property filtering.
+* Department filtering.
+* CSV export.
+* PDF reports.
+* Printable summaries.
+
+Display accurate formulas.
+
+Use proper empty states when insufficient data exists.
+
+Never generate fictional performance statistics.
+
+38. Super administrator dashboard
+
+Create a separate secure platform administration dashboard.
+
+Include:
+
+* Total registered hotels.
+* Verified hotels.
+* Pending hotel verification.
+* Active properties.
+* Total users.
+* Total rooms.
+* Total reservations.
+* Total service requests.
+* Total food orders.
+* AI usage.
+* Estimated infrastructure expenses.
+* Platform activity.
+* Geographic distribution.
+
+Administrator features:
+
+* Hotel verification.
+* Hotel suspension.
+* User management.
+* Marketplace moderation.
+* Review moderation.
+* Travel partner approval.
+* Feature flags.
+* AI usage limits.
+* Storage limits.
+* System announcements.
+* Support tickets.
+* Content management.
+* Global platform settings.
+* Audit logs.
+* Service health monitoring.
+
+Enforce super administrator authorization on the backend.
+
+Do not create default publicly known administrator passwords.
+
+39. Free usage and AI cost controls
+
+Build an administrator-controlled usage management system.
+
+Track:
+
+* AI text requests.
+* AI tokens where available.
+* Voice usage.
+* Translation usage.
+* Storage usage.
+* Knowledge processing.
+* Rate-limit violations.
+* Estimated provider costs.
+
+Allow configurable:
+
+* Daily AI request limits.
+* Monthly AI usage quotas.
+* Per-property limits.
+* Per-guest-session limits.
+* Maximum response length.
+* Maximum file sizes.
+* Abuse prevention.
+* Global AI emergency disable switch.
+
+Use caching for frequently asked hotel questions where appropriate.
+
+Prefer retrieving structured hotel information directly from the database instead of sending every simple request to an AI model.
+
+When AI limits are reached, keep core hotel operations fully functional.
+
+Provide normal service request forms, digital menus and hotel FAQs without AI.
+
+Never create a dependency where hotel operations stop because an AI API is unavailable.
+
+40. Database architecture
+
+Create proper database migrations, indexes, relationships and constraints.
+
+Include tables for:
+
+* profiles
+* organizations
+* properties
+* property_members
+* roles
+* permissions
+* staff_invitations
+* staff_departments
+* staff_shifts
+* hotel_verifications
+* property_settings
+* property_facilities
+* property_images
+* room_types
+* rooms
+* room_rates
+* room_blocks
+* reservations
+* reservation_rooms
+* reservation_holds
+* guests
+* guest_documents
+* guest_stays
+* guest_access_tokens
+* room_qr_codes
+* service_categories
+* service_requests
+* service_request_events
+* housekeeping_tasks
+* housekeeping_checklists
+* maintenance_tickets
+* restaurants
+* restaurant_tables
+* menu_categories
+* menu_items
+* menu_modifiers
+* food_orders
+* food_order_items
+* food_order_events
+* inventory_items
+* inventory_transactions
+* inventory_suppliers
+* recipes
+* expenses
+* guest_folios
+* folio_charges
+* invoices
+* invoice_items
+* payments
+* transport_providers
+* transport_requests
+* travel_partners
+* travel_listings
+* travel_bookings
+* saved_properties
+* saved_itineraries
+* reviews
+* review_responses
+* guest_feedback
+* knowledge_bases
+* knowledge_documents
+* knowledge_chunks
+* ai_conversations
+* ai_messages
+* ai_usage_records
+* notifications
+* push_subscriptions
+* support_tickets
+* audit_logs
+* feature_flags
+* platform_settings
+
+Use UUID primary keys.
+
+Use foreign keys, indexes, timestamps and appropriate unique constraints.
+
+Use property and organization identifiers for tenant isolation.
+
+Store financial values using fixed-precision numeric types or integer minor units.
+
+Store timestamps in UTC and display them in the property’s configured timezone.
+
+Implement Row Level Security for all private tenant-owned tables and storage buckets.
+
+Use database transactions for reservations, inventory deductions, payments and billable service orders.
+
+41. Security and privacy
+
+Implement production-oriented security.
+
+Requirements:
+
+* Secure authentication.
+* Role-based permissions.
+* Tenant isolation.
+* Server-side authorization.
+* Row Level Security.
+* Secure file upload.
+* Private guest documents.
+* Signed file URLs.
+* Rate limiting.
+* Input validation.
+* API abuse protection.
+* Secure secret management.
+* Audit trails.
+* Session expiration.
+* Secure guest access tokens.
+* Cross-site scripting protection.
+* SQL injection protection.
+* Prompt injection protections.
+* Webhook verification.
+* Data deletion workflows.
+* Privacy settings.
+* Data retention policies.
+* Backups and recovery documentation.
+
+Never expose service-role keys, AI API keys or private credentials in frontend code.
+
+Do not expose sensitive information through public property routes.
+
+Do not allow a guest from one room to access another guest’s private information.
+
+Do not allow one hotel to read another hotel’s private records.
+
+Create Privacy Policy, Terms of Service, Hotel Partner Terms and Acceptable Use Policy pages.
+
+Clearly mark these legal documents as drafts requiring jurisdiction-specific review before commercial deployment.
+
+42. Internationalization
+
+Create a multilingual application architecture.
+
+Initially provide:
+
+* English dashboard.
+* Nepali dashboard.
+* Configurable multilingual guest interface.
+
+Use translation dictionaries instead of hardcoded language strings.
+
+Support:
+
+* Multiple currencies.
+* International telephone numbers.
+* Different timezones.
+* Different address formats.
+* Different date formats.
+* Unicode text.
+* Right-to-left languages where necessary.
+
+Use Nepal-specific defaults.
+
+Display NPR using appropriate local formatting.
+
+Store dates consistently and allow future optional Bikram Sambat display.
+
+43. Progressive Web App
+
+Make PAHUNO installable as a Progressive Web App.
+
+Include:
+
+* Web app manifest.
+* Application icons.
+* Install experience.
+* Mobile-friendly navigation.
+* Responsive layouts.
+* Service worker.
+* Offline connection status.
+* Safe offline caching of public hotel information.
+
+Never cache private guest documents or sensitive billing information in insecure offline storage.
+
+Do not confirm service requests or orders while offline unless they have actually been accepted by the backend after reconnecting.
+
+Guest application must work directly in a mobile browser without mandatory installation.
+
+44. Support center
+
+Create a complete help center.
+
+Include:
+
+* Getting started guide.
+* Hotel registration guide.
+* Room management guide.
+* QR code setup.
+* Digital menu setup.
+* Staff management.
+* Reservation management.
+* AI concierge configuration.
+* Frequently asked questions.
+* Support ticket creation.
+* Support ticket status.
+
+Create contextual help inside dashboards.
+
+Allow administrators to respond to support tickets.
+
+45. Integration architecture
+
+Provide optional integrations for:
+
+* Gemini API.
+* OpenAI-compatible AI providers.
+* Google Speech.
+* Azure Speech.
+* LiveKit.
+* Email providers.
+* Google Calendar.
+* Authorized map services.
+* eSewa.
+* Khalti.
+* International payment providers in future.
+* Hotel PMS integrations.
+* Authorized booking channel integrations.
+
+At launch, the platform must remain usable without payment gateways, telephone integrations or external hotel management systems.
+
+Do not invent provider credentials or undocumented APIs.
+
+Do not represent an integration as connected until it passes a real connection test.
+
+Use provider adapters and server-side secret storage.
+
+Label integration states accurately:
+
+* Not configured.
+* Connected.
+* Connection failed.
+* Setup required.
+* Planned.
+
+46. Demonstration workspace
+
+Create a clearly labeled demonstration hotel.
+
+Include fictional sample:
+
+* Rooms.
+* Reservations.
+* Menu items.
+* Guests.
+* Service requests.
+* Housekeeping tasks.
+* Staff roles.
+* Revenue records.
+
+The demo workspace must be isolated from real customer data.
+
+Allow visitors to explore the product without affecting production records.
+
+Display a visible demo indicator.
+
+Do not publish fictional hotels as real marketplace listings.
+
+Disable external charges and real bookings in demo mode.
+
+47. Core page routes
+
+Create properly connected routes for:
+
+Public website:
+
+* /
+* /explore
+* /hotel/:slug
+* /for-hotels
+* /features
+* /about
+* /help
+* /login
+* /register
+* /privacy
+* /terms
+
+Hotel dashboard:
+
+* /dashboard
+* /dashboard/reservations
+* /dashboard/calendar
+* /dashboard/rooms
+* /dashboard/guests
+* /dashboard/check-in
+* /dashboard/requests
+* /dashboard/housekeeping
+* /dashboard/restaurant
+* /dashboard/kitchen
+* /dashboard/inventory
+* /dashboard/maintenance
+* /dashboard/staff
+* /dashboard/expenses
+* /dashboard/billing
+* /dashboard/reports
+* /dashboard/ai
+* /dashboard/knowledge
+* /dashboard/website
+* /dashboard/qr-codes
+* /dashboard/reviews
+* /dashboard/settings
+
+Guest portal:
+
+* /guest/:propertySlug/:roomToken
+* /guest/:propertySlug/:roomToken/services
+* /guest/:propertySlug/:roomToken/dining
+* /guest/:propertySlug/:roomToken/assistant
+* /guest/:propertySlug/:roomToken/requests
+* /guest/:propertySlug/:roomToken/explore
+
+Staff application:
+
+* /staff
+* /staff/tasks
+* /staff/requests
+* /staff/notifications
+* /staff/profile
+
+Administrator:
+
+* /admin
+* /admin/properties
+* /admin/users
+* /admin/verifications
+* /admin/marketplace
+* /admin/reviews
+* /admin/usage
+* /admin/support
+* /admin/settings
+
+Ensure every route has an actual functional page.
+
+Implement appropriate route authorization and error pages.
+
+48. Development sequence
+
+Implement the complete platform in functional phases.
+
+Phase 1: Foundation
+
+* Premium public website.
+* Authentication.
+* Database setup.
+* Organization management.
+* Hotel onboarding.
+* Hotel dashboard.
+* Room management.
+* Staff permissions.
+
+Phase 2: Digital guest experience
+
+* Room QR codes.
+* Guest access verification.
+* Guest portal.
+* Service request system.
+* Real-time staff dashboard.
+* Housekeeping.
+* Notifications.
+
+Phase 3: Restaurant operations
+
+* Digital menus.
+* Shopping cart.
+* Food ordering.
+* Kitchen display.
+* Room billing.
+
+Phase 4: AI concierge
+
+* Secure AI backend.
+* Hotel knowledge base.
+* Multilingual chat.
+* Translation.
+* Browser voice.
+* AI tool execution.
+* Usage controls.
+
+Phase 5: Reservations and websites
+
+* Availability management.
+* Booking calendar.
+* Individual hotel websites.
+* Direct reservations.
+* Digital check-in.
+* Digital checkout.
+* Guest folios.
+
+Phase 6: Hotel operations
+
+* Inventory.
+* Expenses.
+* Invoices.
+* Maintenance.
+* Staff schedules.
+* Reports.
+* Analytics.
+
+Phase 7: Marketplace
+
+* Hotel discovery.
+* Search filters.
+* Map view.
+* Hotel reviews.
+* Transportation.
+* Travel experiences.
+* AI travel planner.
+
+Phase 8: Production readiness
+
+* Super administrator dashboard.
+* Security review.
+* Performance optimization.
+* Accessibility.
+* PWA.
+* Automated testing.
+* Deployment documentation.
+
+Do not attempt to replace functional modules with static placeholders to finish faster.
+
+Maintain an implementation checklist showing completed, in-progress, blocked and planned features.
+
+Preserve all working functionality when implementing subsequent phases.
+
+49. End-to-end testing
+
+Test the complete platform using realistic workflows.
+
+Hotel registration workflow
+
+A hotel owner registers, creates a property, adds rooms, invites staff, publishes a hotel website and downloads QR codes.
+
+Guest service workflow
+
+A guest scans a room QR code, verifies their stay, requests two towels, receives a confirmation and tracks the request until completed by housekeeping.
+
+Restaurant workflow
+
+A guest browses the menu, selects food, confirms an order, receives status updates and has the authorized charge added to their guest folio.
+
+Booking workflow
+
+A traveler searches available rooms, selects dates, submits a reservation and receives a real booking confirmation or pending status.
+
+Verify that concurrent bookings cannot reserve the same room inventory beyond availability.
+
+AI workflow
+
+A guest asks a question in Nepali, receives an answer based on the correct hotel’s knowledge and submits an authorized service request through the AI.
+
+Checkout workflow
+
+Hotel staff review charges, record payment, complete checkout, revoke guest access and create a housekeeping task.
+
+Security workflow
+
+Verify that:
+
+* Hotel A cannot access Hotel B’s records.
+* Guests cannot access other rooms’ private information.
+* Expired guest sessions cannot submit orders.
+* Unauthorized staff cannot access financial information.
+* Guests cannot manipulate menu prices.
+* Users cannot bypass booking availability.
+* Public users cannot access administrator routes.
+* API credentials remain private.
+* AI requests respect tenant permissions.
+
+Additional testing
+
+* Mobile responsiveness.
+* Accessibility.
+* Form validation.
+* Loading states.
+* Empty states.
+* Broken links.
+* Error recovery.
+* Slow networks.
+* Duplicate submissions.
+* Authentication failures.
+* AI provider outages.
+* Database failures.
+* Notification delivery.
+* PDF generation.
+* CSV export.
+* QR code scanning.
+* Browser microphone support.
+
+Use automated tests where supported.
+
+Mark external integrations as blocked when required credentials are unavailable.
+
+Never claim a feature passed testing without actually verifying it.
+
+50. Strict implementation requirements
+
+Every visible button must perform its intended action or clearly explain why the action is unavailable.
+
+Every form must validate and persist real data.
+
+Every dashboard metric must use actual backend records.
+
+Every module must use a shared, consistent database.
+
+Every role must have correct permissions.
+
+Every public booking must validate availability.
+
+Every guest order must validate access and pricing.
+
+Every billable service must require appropriate confirmation.
+
+Every AI response must use secure backend integration.
+
+Every real-time status must reflect actual persisted events.
+
+Do not use:
+
+* Fake API responses in production.
+* Hardcoded production data.
+* Non-functional buttons.
+* Fake successful bookings.
+* Fake payment confirmations.
+* Fabricated reviews.
+* Artificial live analytics.
+* Publicly exposed secrets.
+* Unsecured guest records.
+* Unnecessary subscription requirements.
+* Mandatory paid plans.
+* Unauthorized third-party integrations.
+
+If a feature cannot work without external infrastructure, implement the supported components, configuration interface and integration instructions.
+
+Do not claim the external feature is operational until configured and tested.
+
+51. Deployment and configuration
+
+Create:
+
+* Complete project source code.
+* Database migrations.
+* Backend functions.
+* Authentication configuration.
+* Storage configuration.
+* Environment variable template.
+* Integration setup documentation.
+* Deployment instructions.
+* Automated test configuration.
+* Security documentation.
+* Hotel onboarding documentation.
+* Administrator setup guide.
+* Backup and recovery guide.
+
+Create an administrator-only system configuration checklist.
+
+Display actual configuration states for:
+
+* Database.
+* Authentication.
+* Storage.
+* Realtime.
+* AI provider.
+* Voice capabilities.
+* Notifications.
+* Map services.
+* Optional payment integrations.
+
+The website must support deployment through Lovable’s supported publishing workflow and maintain compatibility with GitHub source control.
+
+52. Final instruction
+
+Build PAHUNO as a genuine hospitality technology startup, not a website concept.
+
+The application must be beautiful, fast, secure, scalable and completely connected.
+
+A hotel owner should be able to register, configure a property, add rooms, invite employees, publish a website, generate QR codes, accept bookings, receive guest requests, manage restaurant orders and communicate with guests through one platform.
+
+A guest should be able to discover a hotel, make a reservation, access room services, communicate with the AI concierge, order food and track requests.
+
+A staff member should be able to receive tasks, update service statuses and coordinate hotel operations.
+
+A platform administrator should be able to manage hotels, users, content, verification and infrastructure usage.
+
+All standard platform functionality must be free to use at launch.
+
+Start implementing the actual project immediately.
+
+Do not respond with only an explanation or development plan.
+
+Prioritize the functional foundation first, then implement every remaining module systematically.
+
+The final product must represent a premium, international hospitality platform proudly originating from Nepal.
+
+PAHUNO — Hospitality, Reimagined.

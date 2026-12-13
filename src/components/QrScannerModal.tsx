@@ -156,7 +156,7 @@ export const QrScannerView: React.FC<QrScannerViewProps> = ({ onClose, embedded 
     if (!manualInput.trim()) return;
     const ok = handleDecodedText(manualInput);
     if (!ok) {
-      toast('Enter a valid PAHUNO Room QR URL (e.g., /guest/himalayan-courtyard-demo/demo-room-101)', 'error');
+      toast('Enter a valid PAHUNO Room QR URL (e.g., /guest/your-hotel/rm-token)', 'error');
     }
   };
 
@@ -228,20 +228,12 @@ export const QrScannerView: React.FC<QrScannerViewProps> = ({ onClose, embedded 
       <p className="text-xs text-neutral-600 dark:text-neutral-400 text-center">{statusMessage}</p>
 
       {/* Secondary Methods: Upload QR Image + Paste Link */}
-      <div className="grid sm:grid-cols-2 gap-3 pt-2 border-t border-[#E7E3DB] dark:border-neutral-800">
-        <label className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-[#123D32] dark:border-[#D4B477] text-[#123D32] dark:text-[#D4B477] text-xs font-semibold cursor-pointer hover:bg-[#123D32]/5">
+      <div className="pt-2 border-t border-[#E7E3DB] dark:border-neutral-800">
+        <label className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-[#123D32] dark:border-[#D4B477] text-[#123D32] dark:text-[#D4B477] text-xs font-semibold cursor-pointer hover:bg-[#123D32]/5">
           <ImageUp className="w-4 h-4" />
-          Upload QR Image (PNG / JPG)
+          Upload QR Code Image (PNG / JPG)
           <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
         </label>
-
-        <button
-          type="button"
-          onClick={() => handleDecodedText('demo-room-101')}
-          className="px-4 py-2.5 rounded-lg bg-[#FAF7F0] dark:bg-neutral-900 border border-[#E7E3DB] dark:border-neutral-700 text-xs font-semibold hover:border-[#123D32]"
-        >
-          Open Demo Room 101 Directly
-        </button>
       </div>
 
       <form onSubmit={handleManualSubmit} className="flex gap-2">

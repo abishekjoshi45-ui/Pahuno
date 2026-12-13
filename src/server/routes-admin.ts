@@ -1,9 +1,11 @@
 import express from 'express';
-import { desc, eq } from 'drizzle-orm';
+import { and, desc, eq, inArray } from 'drizzle-orm';
 import { db } from '../db/index.ts';
 import {
+  organizations,
   profiles,
   properties,
+  propertyMembers,
   rooms,
   reservations,
   serviceRequests,
@@ -16,31 +18,71 @@ import {
   auditLogs,
   housekeepingTasks,
 } from '../db/schema.ts';
-import { ensureDemoWorkspace } from '../db/seed.ts';
-import { optionalAuth, requireSuperAdmin, type AuthRequest } from '../middleware/auth.ts';
+import { ensurePlatformDefaults } from '../db/seed.ts';
+import { requireAuth, requireSuperAdmin, type AuthRequest } from '../middleware/auth.ts';
+import { authorizePropertyAccess } from './access.ts';
 
 export const adminStaffRouter = express.Router();
 
 adminStaffRouter.use(async (_req, _res, next) => {
-  await ensureDemoWorkspace();
+  await ensurePlatformDefaults();
   next();
 });
 
 // ================= PAHUNO STAFF MOBILE WORKSPACE =================
 
-adminStaffRouter.get('/staff/workspace', optionalAuth, async (req: AuthRequest, res) => {
+adminStaffRouter.get('/staff/workspace', requireAuth, async (req: AuthRequest, res) => {
   try {
-    const propertyId = String(req.query['propertyId'] || '');
+    const requestedId = String(req.query['propertyId'] || '');
     let prop: typeof properties.$inferSelect | undefined;
-    if (propertyId) {
-      const rows = await db.select().from(properties).where(eq(properties.id, propertyId)).limit(1);
+
+    if (requestedId) {
+      const auth = await authorizePropertyAccess(req.profile, requestedId);
+      if (!auth.allowed || !auth.property) {
+        res.status(403).json({ error: auth.reason || 'Access denied.' });
+        return;
+      }
+      prop = auth.property;
+    } else if (req.profile!.role === 'super_admin') {
+      const rows = await db
+        .select()
+        .from(properties)
+        .where(eq(properties.isDemo, false))
+        .orderBy(desc(properties.createdAt))
+        .limit(1);
       prop = rows[0];
     } else {
-      const demoRows = await db.select().from(properties).where(eq(properties.isDemo, true)).limit(1);
-      prop = demoRows[0];
+      const ownedOrgs = await db
+        .select({ id: organizations.id })
+        .from(organizations)
+        .where(eq(organizations.ownerId, req.profile!.id));
+      if (ownedOrgs.length) {
+        const ownedProps = await db
+          .select()
+          .from(properties)
+          .where(and(inArray(properties.organizationId, ownedOrgs.map((o) => o.id)), eq(properties.isDemo, false)))
+          .limit(1);
+        prop = ownedProps[0];
+      }
+      if (!prop) {
+        const memberRows = await db
+          .select({ propertyId: propertyMembers.propertyId })
+          .from(propertyMembers)
+          .where(and(eq(propertyMembers.email, req.profile!.email.toLowerCase()), eq(propertyMembers.status, 'active')))
+          .limit(1);
+        if (memberRows.length) {
+          const rows = await db
+            .select()
+            .from(properties)
+            .where(and(eq(properties.id, memberRows[0].propertyId), eq(properties.isDemo, false)))
+            .limit(1);
+          prop = rows[0];
+        }
+      }
     }
+
     if (!prop) {
-      res.status(404).json({ error: 'Workspace property not found.' });
+      res.json({ property: null, requests: [], housekeepingTasks: [], activeOrders: [] });
       return;
     }
 
@@ -53,7 +95,7 @@ adminStaffRouter.get('/staff/workspace', optionalAuth, async (req: AuthRequest, 
 
     const roomNumById = new Map(propRooms.map((r) => [r.id, r.roomNumber]));
     res.json({
-      property: { id: prop.id, name: prop.name, isDemo: prop.isDemo },
+      property: { id: prop.id, name: prop.name },
       requests: requests.map((r) => ({ ...r, roomNumber: r.roomId ? roomNumById.get(r.roomId) || '—' : '—' })),
       housekeepingTasks: hkTasks.map((t) => ({ ...t, roomNumber: roomNumById.get(t.roomId) || '—' })),
       activeOrders: orders.filter((o) => !['delivered', 'cancelled'].includes(o.status)),
@@ -118,9 +160,9 @@ adminStaffRouter.get('/admin/overview', requireSuperAdmin, async (_req: AuthRequ
 
     res.json({
       metrics: {
-        totalProperties: allProperties.length,
+        totalProperties: allProperties.filter((p) => !p.isDemo).length,
         verifiedProperties: allProperties.filter((p) => p.verificationStatus === 'verified' && !p.isDemo).length,
-        pendingVerifications: allProperties.filter((p) => p.verificationStatus === 'pending').length,
+        pendingVerifications: allProperties.filter((p) => p.verificationStatus === 'pending' && !p.isDemo).length,
         totalUsers: allProfiles.length,
         totalRooms: allRooms.length,
         totalReservations: allReservations.length,

@@ -49,14 +49,6 @@ export function parseScannedQrPayload(rawText: string): ParsedQrResult | null {
   const trimmed = rawText.trim();
   if (!trimmed) return null;
 
-  // Allow direct demo shorthand token
-  if (trimmed === 'demo-room-101') {
-    return {
-      internalPath: '/guest/himalayan-courtyard-demo/demo-room-101',
-      label: 'Demo Room 101 Guest Portal',
-    };
-  }
-
   let pathname = '';
   try {
     if (/^https?:\/\//i.test(trimmed)) {

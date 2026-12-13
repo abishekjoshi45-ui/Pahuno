@@ -22,7 +22,6 @@ interface DashboardData {
     id: string;
     name: string;
     slug: string;
-    isDemo: boolean;
     verificationStatus: string;
     isPublished: boolean;
   };

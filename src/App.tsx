@@ -3,8 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 import React from 'react';
-import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
-import { AppProvider } from './context/AppContext.tsx';
+import { BrowserRouter, Link, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
+import { AppProvider, useApp } from './context/AppContext.tsx';
 import { OfflineIndicator } from './components/PWAInstall.tsx';
 import { HomePage } from './pages/HomePage.tsx';
 import { ExploreStayPage } from './pages/ExploreStayPage.tsx';
@@ -74,6 +74,28 @@ const NotFoundPage: React.FC = () => (
   </div>
 );
 
+const RequireRegisteredRoute: React.FC = () => {
+  const { user, authLoading } = useApp();
+  const location = useLocation();
+
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-[#FAF7F0] dark:bg-[#111312] text-[#171717] dark:text-[#FAF7F0] flex items-center justify-center p-6">
+        <div className="text-center space-y-3">
+          <img src={ASSETS.logo} alt="PAHUNO" className="h-10 w-10 rounded-lg mx-auto bg-[#123D32]" />
+          <div className="text-sm text-neutral-500">Verifying your PAHUNO account...</div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <Navigate to="/register" replace state={{ from: location.pathname }} />;
+  }
+
+  return <Outlet />;
+};
+
 export default function App() {
   return (
     <AppProvider>
@@ -96,37 +118,48 @@ export default function App() {
           {/* Authentication & Digital Check-In */}
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
-          <Route path="/onboarding" element={<OnboardingPage />} />
           <Route path="/check-in/:code" element={<DigitalCheckInPage />} />
 
           {/* Automatic Direct Booking Hotel Websites */}
           <Route path="/hotel/:slug" element={<HotelWebsitePage />} />
           <Route path="/hotel/:slug/*" element={<HotelWebsitePage />} />
 
-          {/* PAHUNO OS Hotel Management Dashboard */}
-          <Route path="/dashboard" element={<DashboardOverview />} />
-          <Route path="/dashboard/reservations" element={<ReservationsView />} />
-          <Route path="/dashboard/calendar" element={<CalendarView />} />
-          <Route path="/dashboard/rooms" element={<RoomsView />} />
-          <Route path="/dashboard/guests" element={<GuestsAndCheckInView mode="guests" />} />
-          <Route path="/dashboard/check-in-out" element={<GuestsAndCheckInView mode="checkin" />} />
-          <Route path="/dashboard/requests" element={<GuestRequestsView />} />
-          <Route path="/dashboard/housekeeping" element={<HousekeepingView />} />
-          <Route path="/dashboard/maintenance" element={<MaintenanceView />} />
-          <Route path="/dashboard/restaurant" element={<RestaurantMenuView />} />
-          <Route path="/dashboard/kitchen" element={<KitchenDisplayView />} />
-          <Route path="/dashboard/inventory" element={<InventoryView />} />
-          <Route path="/dashboard/staff" element={<StaffView />} />
-          <Route path="/dashboard/expenses" element={<ExpensesView />} />
-          <Route path="/dashboard/billing" element={<BillingView />} />
-          <Route path="/dashboard/reports" element={<ReportsView />} />
-          <Route path="/dashboard/ai-concierge" element={<AiConciergePlaygroundView />} />
-          <Route path="/dashboard/knowledge-base" element={<KnowledgeBaseView />} />
-          <Route path="/dashboard/website" element={<HotelWebsiteBuilderView />} />
-          <Route path="/dashboard/qr-codes" element={<QrCodesView />} />
-          <Route path="/dashboard/reviews" element={<ReviewsView />} />
-          <Route path="/dashboard/notifications" element={<NotificationsView />} />
-          <Route path="/dashboard/settings" element={<SettingsView />} />
+          {/* Protected PAHUNO OS, Onboarding & Staff Routes (Registered Users Only) */}
+          <Route element={<RequireRegisteredRoute />}>
+            <Route path="/onboarding" element={<OnboardingPage />} />
+
+            {/* PAHUNO OS Hotel Management Dashboard */}
+            <Route path="/dashboard" element={<DashboardOverview />} />
+            <Route path="/dashboard/reservations" element={<ReservationsView />} />
+            <Route path="/dashboard/calendar" element={<CalendarView />} />
+            <Route path="/dashboard/rooms" element={<RoomsView />} />
+            <Route path="/dashboard/guests" element={<GuestsAndCheckInView mode="guests" />} />
+            <Route path="/dashboard/check-in-out" element={<GuestsAndCheckInView mode="checkin" />} />
+            <Route path="/dashboard/requests" element={<GuestRequestsView />} />
+            <Route path="/dashboard/housekeeping" element={<HousekeepingView />} />
+            <Route path="/dashboard/maintenance" element={<MaintenanceView />} />
+            <Route path="/dashboard/restaurant" element={<RestaurantMenuView />} />
+            <Route path="/dashboard/kitchen" element={<KitchenDisplayView />} />
+            <Route path="/dashboard/inventory" element={<InventoryView />} />
+            <Route path="/dashboard/staff" element={<StaffView />} />
+            <Route path="/dashboard/expenses" element={<ExpensesView />} />
+            <Route path="/dashboard/billing" element={<BillingView />} />
+            <Route path="/dashboard/reports" element={<ReportsView />} />
+            <Route path="/dashboard/ai-concierge" element={<AiConciergePlaygroundView />} />
+            <Route path="/dashboard/knowledge-base" element={<KnowledgeBaseView />} />
+            <Route path="/dashboard/website" element={<HotelWebsiteBuilderView />} />
+            <Route path="/dashboard/qr-codes" element={<QrCodesView />} />
+            <Route path="/dashboard/reviews" element={<ReviewsView />} />
+            <Route path="/dashboard/notifications" element={<NotificationsView />} />
+            <Route path="/dashboard/settings" element={<SettingsView />} />
+
+            {/* PAHUNO Staff Mobile Workspace */}
+            <Route path="/staff" element={<StaffPortalPage initialTab="tasks" />} />
+            <Route path="/staff/tasks" element={<StaffPortalPage initialTab="tasks" />} />
+            <Route path="/staff/requests" element={<StaffPortalPage initialTab="requests" />} />
+            <Route path="/staff/notifications" element={<StaffPortalPage initialTab="notifications" />} />
+            <Route path="/staff/profile" element={<StaffPortalPage initialTab="profile" />} />
+          </Route>
 
           {/* Mobile-First Room QR Guest Portal */}
           <Route path="/guest/:propertySlug/:roomToken" element={<GuestPortalPage initialTab="home" />} />
@@ -135,13 +168,6 @@ export default function App() {
           <Route path="/guest/:propertySlug/:roomToken/assistant" element={<GuestPortalPage initialTab="assistant" />} />
           <Route path="/guest/:propertySlug/:roomToken/explore" element={<GuestPortalPage initialTab="explore" />} />
           <Route path="/guest/:propertySlug/:roomToken/requests" element={<GuestPortalPage initialTab="requests" />} />
-
-          {/* PAHUNO Staff Mobile Workspace */}
-          <Route path="/staff" element={<StaffPortalPage initialTab="tasks" />} />
-          <Route path="/staff/tasks" element={<StaffPortalPage initialTab="tasks" />} />
-          <Route path="/staff/requests" element={<StaffPortalPage initialTab="requests" />} />
-          <Route path="/staff/notifications" element={<StaffPortalPage initialTab="notifications" />} />
-          <Route path="/staff/profile" element={<StaffPortalPage initialTab="profile" />} />
 
           {/* PAHUNO Super Administrator Console */}
           <Route path="/admin" element={<AdminPortalPage initialSection="overview" />} />

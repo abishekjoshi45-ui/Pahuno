@@ -15,7 +15,7 @@ import { apiFetch } from '../lib/firebase.ts';
 import { ASSETS } from '../lib/i18n.ts';
 
 interface StaffWorkspaceData {
-  property: { id: string; name: string; isDemo: boolean };
+  property: { id: string; name: string } | null;
   requests: Array<{
     id: string;
     roomNumber: string;
@@ -50,10 +50,14 @@ export const StaffPortalPage: React.FC<{ initialTab?: StaffTab }> = ({ initialTa
   const [data, setData] = useState<StaffWorkspaceData | null>(null);
 
   const load = useCallback(async () => {
+    if (!user) {
+      setData(null);
+      return;
+    }
     const q = activeProperty ? `?propertyId=${activeProperty.id}` : '';
     const res = await apiFetch(`/api/staff/workspace${q}`);
     if (res.ok) setData(await res.json());
-  }, [activeProperty]);
+  }, [user, activeProperty]);
 
   useEffect(() => {
     load();
@@ -64,7 +68,7 @@ export const StaffPortalPage: React.FC<{ initialTab?: StaffTab }> = ({ initialTa
   }, [initialTab]);
 
   const updateRequest = async (reqId: string, status: string) => {
-    if (!data) return;
+    if (!data?.property) return;
     const res = await apiFetch(`/api/properties/${data.property.id}/requests/${reqId}`, {
       method: 'PATCH',
       body: JSON.stringify({ status }),
@@ -76,7 +80,7 @@ export const StaffPortalPage: React.FC<{ initialTab?: StaffTab }> = ({ initialTa
   };
 
   const updateHk = async (taskId: string, status: string) => {
-    if (!data) return;
+    if (!data?.property) return;
     const res = await apiFetch(`/api/properties/${data.property.id}/housekeeping/${taskId}`, {
       method: 'PATCH',
       body: JSON.stringify({ status }),
@@ -95,7 +99,9 @@ export const StaffPortalPage: React.FC<{ initialTab?: StaffTab }> = ({ initialTa
             <img src={ASSETS.logo} alt="PAHUNO" className="h-9 w-9 rounded-lg object-cover bg-[#171717]" />
             <div>
               <div className="font-serif text-base font-semibold">PAHUNO Staff</div>
-              <div className="text-[11px] text-[#D4B477]">{data?.property.name || 'Loading property...'}</div>
+              <div className="text-[11px] text-[#D4B477]">
+                {data?.property?.name || (user ? 'No property assigned yet' : 'Sign in required')}
+              </div>
             </div>
           </div>
           <Link
@@ -108,9 +114,42 @@ export const StaffPortalPage: React.FC<{ initialTab?: StaffTab }> = ({ initialTa
       </header>
 
       <main className="max-w-4xl mx-auto px-4 py-6 space-y-5">
+        {!user ? (
+          <div className="p-8 rounded-xl bg-white dark:bg-[#181B1A] border border-[#E7E3DB] dark:border-neutral-800 text-center space-y-4">
+            <h1 className="font-serif text-2xl">Sign in to PAHUNO Staff</h1>
+            <p className="text-sm text-neutral-600 dark:text-neutral-400 max-w-md mx-auto">
+              Access your assigned property&apos;s housekeeping tasks, translated guest service requests, and live kitchen updates.
+            </p>
+            <Link
+              to="/login"
+              className="inline-block px-5 py-2.5 rounded-lg bg-[#123D32] text-[#FAF7F0] text-sm font-semibold"
+            >
+              Sign In
+            </Link>
+          </div>
+        ) : data && !data.property ? (
+          <div className="p-8 rounded-xl bg-white dark:bg-[#181B1A] border border-[#E7E3DB] dark:border-neutral-800 text-center space-y-4">
+            <h1 className="font-serif text-2xl">No Property Assigned Yet</h1>
+            <p className="text-sm text-neutral-600 dark:text-neutral-400 max-w-md mx-auto">
+              Ask your hotel owner to invite your email under PAHUNO OS → Staff, or register your own hotel property.
+            </p>
+            <Link
+              to="/onboarding"
+              className="inline-block px-5 py-2.5 rounded-lg bg-[#123D32] text-[#FAF7F0] text-sm font-semibold"
+            >
+              Register a Hotel
+            </Link>
+          </div>
+        ) : (
+        <>
         {tab === 'tasks' && (
           <div className="space-y-4">
             <h1 className="font-serif text-2xl">Housekeeping & Floor Tasks</h1>
+            {(data?.housekeepingTasks || []).length === 0 ? (
+              <div className="p-6 rounded-xl bg-white dark:bg-[#181B1A] border border-[#E7E3DB] dark:border-neutral-800 text-sm text-neutral-500">
+                No pending housekeeping tasks right now.
+              </div>
+            ) : (
             <div className="grid sm:grid-cols-2 gap-4">
               {(data?.housekeepingTasks || []).map((tk) => (
                 <div
@@ -151,12 +190,18 @@ export const StaffPortalPage: React.FC<{ initialTab?: StaffTab }> = ({ initialTa
                 </div>
               ))}
             </div>
+            )}
           </div>
         )}
 
         {tab === 'requests' && (
           <div className="space-y-4">
             <h1 className="font-serif text-2xl">Guest Service Requests</h1>
+            {(data?.requests || []).length === 0 ? (
+              <div className="p-6 rounded-xl bg-white dark:bg-[#181B1A] border border-[#E7E3DB] dark:border-neutral-800 text-sm text-neutral-500">
+                All guest service requests are cleared.
+              </div>
+            ) : (
             <div className="space-y-3">
               {(data?.requests || []).map((req) => (
                 <div
@@ -196,12 +241,18 @@ export const StaffPortalPage: React.FC<{ initialTab?: StaffTab }> = ({ initialTa
                 </div>
               ))}
             </div>
+            )}
           </div>
         )}
 
         {tab === 'notifications' && (
           <div className="space-y-4">
             <h1 className="font-serif text-2xl">Live Kitchen & Delivery Alerts</h1>
+            {(data?.activeOrders || []).length === 0 ? (
+              <div className="p-6 rounded-xl bg-white dark:bg-[#181B1A] border border-[#E7E3DB] dark:border-neutral-800 text-sm text-neutral-500">
+                No active kitchen orders right now.
+              </div>
+            ) : (
             <div className="space-y-3">
               {(data?.activeOrders || []).map((o) => (
                 <div
@@ -223,15 +274,18 @@ export const StaffPortalPage: React.FC<{ initialTab?: StaffTab }> = ({ initialTa
                 </div>
               ))}
             </div>
+            )}
           </div>
         )}
 
         {tab === 'profile' && (
           <div className="p-6 rounded-xl bg-white dark:bg-[#181B1A] border border-[#E7E3DB] dark:border-neutral-800 space-y-2">
-            <h1 className="font-serif text-xl">{user?.fullName || 'Demo Staff Member'}</h1>
+            <h1 className="font-serif text-xl">{user?.fullName || 'Hotel Staff'}</h1>
             <p className="text-xs text-neutral-500">{user?.email || 'Sign in with your invited hotel staff account'}</p>
             <p className="text-xs text-neutral-500 capitalize">Role: {(user?.role || 'staff').replace('_', ' ')}</p>
           </div>
+        )}
+        </>
         )}
       </main>
 

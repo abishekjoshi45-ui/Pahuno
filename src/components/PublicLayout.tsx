@@ -95,11 +95,11 @@ export const PublicLayout: React.FC<{ children: React.ReactNode }> = ({ children
             ))}
             <div className="pt-3 border-t border-[#E7E3DB] flex flex-col gap-2">
               <Link
-                to="/dashboard"
+                to={user ? '/dashboard' : '/login'}
                 onClick={() => setMobileOpen(false)}
                 className="block text-center py-2.5 rounded-lg border border-[#E7E3DB] text-sm font-medium text-[#123D32]"
               >
-                {user ? 'Open PAHUNO OS' : 'Try Demo Dashboard'}
+                {user ? 'Open PAHUNO OS' : 'Sign In to PAHUNO OS'}
               </Link>
               <Link
                 to={user ? '/onboarding' : '/register'}
@@ -147,8 +147,7 @@ export const PublicLayout: React.FC<{ children: React.ReactNode }> = ({ children
               <ul className="space-y-2.5 text-sm text-[#FAF7F0]/80">
                 <li><Link to="/explore" className="hover:text-white transition-colors">PAHUNO Stay</Link></li>
                 <li><Link to="/explore?tab=travel" className="hover:text-white transition-colors">PAHUNO Travel</Link></li>
-                <li><Link to="/dashboard" className="hover:text-white transition-colors">PAHUNO OS (Demo)</Link></li>
-                <li><Link to="/guest/himalayan-courtyard-demo/demo-room-101" className="hover:text-white transition-colors">PAHUNO Guest Portal</Link></li>
+                <li><Link to="/dashboard" className="hover:text-white transition-colors">PAHUNO OS</Link></li>
                 <li><Link to="/scan" className="hover:text-white transition-colors">Scan Room QR Code</Link></li>
                 <li><Link to="/dashboard/kitchen" className="hover:text-white transition-colors">PAHUNO Kitchen</Link></li>
                 <li><Link to="/staff" className="hover:text-white transition-colors">PAHUNO Staff</Link></li>

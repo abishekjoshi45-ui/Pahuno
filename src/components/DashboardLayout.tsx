@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, Navigate, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   BarChart3,
   BedDouble,
@@ -43,9 +43,22 @@ interface DashboardLayoutProps {
 }
 
 export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children, title }) => {
-  const { user, theme, toggleTheme, lang, setLang, properties, activeProperty, setActivePropertyId, logout } = useApp();
+  const { user, authLoading, theme, toggleTheme, lang, setLang, properties, activeProperty, setActivePropertyId, logout } = useApp();
   const navigate = useNavigate();
+  const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-[#FAF7F0] dark:bg-[#111312] text-[#171717] dark:text-[#FAF7F0] flex items-center justify-center p-6">
+        <div className="text-sm text-neutral-500">Loading your PAHUNO workspace...</div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <Navigate to="/register" replace state={{ from: location.pathname }} />;
+  }
 
   const navGroups = [
     {
@@ -120,13 +133,20 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children, titl
         <select
           value={activeProperty?.id || ''}
           onChange={(e) => setActivePropertyId(e.target.value)}
-          className="w-full px-2.5 py-2 rounded-lg bg-white/10 border border-white/15 text-xs font-medium text-[#FAF7F0] focus:outline-none"
+          disabled={properties.length === 0}
+          className="w-full px-2.5 py-2 rounded-lg bg-white/10 border border-white/15 text-xs font-medium text-[#FAF7F0] focus:outline-none disabled:opacity-60"
         >
-          {properties.map((p) => (
-            <option key={p.id} value={p.id} className="text-[#171717] bg-white">
-              {p.name} {p.isDemo ? '(Demo Workspace)' : ''}
+          {properties.length === 0 ? (
+            <option value="" className="text-[#171717] bg-white">
+              No property yet
             </option>
-          ))}
+          ) : (
+            properties.map((p) => (
+              <option key={p.id} value={p.id} className="text-[#171717] bg-white">
+                {p.name}
+              </option>
+            ))
+          )}
         </select>
         <div className="mt-2 flex items-center justify-between text-[11px]">
           <Link to="/onboarding" className="inline-flex items-center gap-1 text-[#D4B477] hover:underline">
@@ -187,14 +207,12 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children, titl
           >
             <Smartphone className="w-4 h-4 shrink-0" /> PAHUNO Staff Mobile App
           </Link>
-          {activeProperty?.isDemo && (
-            <Link
-              to="/guest/himalayan-courtyard-demo/demo-room-101"
-              className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs text-[#D4B477] hover:bg-white/10"
-            >
-              <QrCode className="w-4 h-4 shrink-0" /> Preview Room 101 Guest Portal
-            </Link>
-          )}
+          <Link
+            to="/scan"
+            className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs text-white/80 hover:bg-white/10"
+          >
+            <QrCode className="w-4 h-4 shrink-0" /> Scan Room QR Code
+          </Link>
           {user?.role === 'super_admin' && (
             <Link
               to="/admin"
@@ -209,8 +227,8 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children, titl
       {/* Footer User */}
       <div className="p-3 border-t border-white/10 text-xs shrink-0 flex items-center justify-between gap-2">
         <div className="min-w-0">
-          <div className="font-medium truncate">{user ? user.fullName : 'Demo Preview Mode'}</div>
-          <div className="text-[11px] text-white/60 truncate">{user ? user.email : 'Sign in to create your hotel'}</div>
+          <div className="font-medium truncate">{user ? user.fullName : 'Hotel Team Access'}</div>
+          <div className="text-[11px] text-white/60 truncate">{user ? user.email : 'Sign in to manage your property'}</div>
         </div>
         {user ? (
           <button
@@ -263,11 +281,6 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children, titl
               <h1 className="font-serif text-lg sm:text-xl font-semibold truncate">
                 {title || activeProperty?.name || 'PAHUNO OS'}
               </h1>
-              {activeProperty?.isDemo && (
-                <div className="text-[11px] text-[#D97706] font-medium truncate">
-                  Isolated Demo Workspace · Sample hotel data for evaluation
-                </div>
-              )}
             </div>
           </div>
 
@@ -292,7 +305,51 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children, titl
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto">{children}</main>
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto">
+          {authLoading ? (
+            <div className="p-12 text-center text-sm text-neutral-500">Loading your PAHUNO workspace...</div>
+          ) : !user ? (
+            <div className="max-w-lg mx-auto mt-10 p-8 rounded-2xl bg-white dark:bg-[#181B1A] border border-[#E7E3DB] dark:border-neutral-800 text-center space-y-4">
+              <img src={ASSETS.logo} alt="PAHUNO" className="w-12 h-12 rounded-xl object-cover mx-auto bg-[#123D32]" />
+              <h2 className="font-serif text-2xl">Sign in to PAHUNO OS</h2>
+              <p className="text-sm text-neutral-600 dark:text-neutral-400">
+                Sign in with your hotel owner or staff account to manage rooms, reservations, room QR codes, kitchen orders, and guest services.
+              </p>
+              <div className="flex flex-col sm:flex-row justify-center gap-3 pt-2">
+                <Link
+                  to="/login"
+                  className="px-5 py-2.5 rounded-lg bg-[#123D32] text-[#FAF7F0] text-sm font-semibold hover:bg-[#0D2E25]"
+                >
+                  Sign In
+                </Link>
+                <Link
+                  to="/register"
+                  className="px-5 py-2.5 rounded-lg border border-[#123D32] dark:border-[#D4B477] text-[#123D32] dark:text-[#D4B477] text-sm font-semibold"
+                >
+                  Register Your Hotel Free
+                </Link>
+              </div>
+            </div>
+          ) : !activeProperty ? (
+            <div className="max-w-lg mx-auto mt-10 p-8 rounded-2xl bg-white dark:bg-[#181B1A] border border-[#E7E3DB] dark:border-neutral-800 text-center space-y-4">
+              <img src={ASSETS.logo} alt="PAHUNO" className="w-12 h-12 rounded-xl object-cover mx-auto bg-[#123D32]" />
+              <h2 className="font-serif text-2xl">Create Your First Property</h2>
+              <p className="text-sm text-neutral-600 dark:text-neutral-400">
+                Launch your hotel in minutes — generate your direct booking website, room QR codes with your custom hotel PIN, kitchen display, and AI concierge.
+              </p>
+              <div className="pt-2">
+                <Link
+                  to="/onboarding"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#123D32] text-[#FAF7F0] text-sm font-semibold hover:bg-[#0D2E25]"
+                >
+                  <Plus className="w-4 h-4" /> Start Hotel Setup
+                </Link>
+              </div>
+            </div>
+          ) : (
+            children
+          )}
+        </main>
       </div>
     </div>
   );

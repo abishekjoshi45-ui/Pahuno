@@ -44,7 +44,6 @@ interface HotelWebsiteData {
     bookingTerms?: string;
     currency: string;
     verificationStatus: string;
-    isDemo: boolean;
   };
   roomTypes: {
     id: string;
@@ -210,16 +209,6 @@ export const HotelWebsitePage: React.FC = () => {
 
   return (
     <PublicLayout>
-      {/* Demo Banner if Demo Property */}
-      {property.isDemo && (
-        <div className="bg-[#D4B477] text-[#171717] px-4 py-2.5 text-xs font-semibold text-center">
-          Demonstration Hotel Website — Isolated preview of PAHUNO&apos;s automatic free hotel website builder.{' '}
-          <Link to="/guest/himalayan-courtyard-demo/demo-room-101" className="underline ml-1">
-            Open Demo Room 101 Guest Portal (PIN: 1234)
-          </Link>
-        </div>
-      )}
-
       {/* Hero Cover */}
       <section className="relative h-80 sm:h-[440px] bg-[#123D32]">
         <img
@@ -236,11 +225,7 @@ export const HotelWebsitePage: React.FC = () => {
             <span>{property.district}, {property.country}</span>
             <span aria-hidden="true">·</span>
             <span>
-              {property.isDemo
-                ? 'Demo Workspace'
-                : property.verificationStatus === 'verified'
-                  ? 'Verified Property'
-                  : 'Pending Verification'}
+              {property.verificationStatus === 'verified' ? 'Verified Property' : 'Pending Verification'}
             </span>
           </div>
           <h1 className="font-serif text-3xl sm:text-5xl font-semibold">{property.name}</h1>
@@ -535,14 +520,10 @@ export const HotelWebsitePage: React.FC = () => {
                 )}
                 <button
                   type="submit"
-                  disabled={bookingLoading || property.isDemo}
+                  disabled={bookingLoading}
                   className="w-full py-2.5 rounded-lg bg-[#123D32] text-[#FAF7F0] text-sm font-semibold hover:bg-[#0E3027] disabled:opacity-50"
                 >
-                  {property.isDemo
-                    ? 'Bookings Disabled in Demo Workspace'
-                    : bookingLoading
-                      ? 'Validating availability...'
-                      : 'Confirm Direct Reservation'}
+                  {bookingLoading ? 'Validating availability...' : 'Confirm Direct Reservation'}
                 </button>
               </form>
             )}

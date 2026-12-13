@@ -35,7 +35,6 @@ interface StayProperty {
   familyFriendly: boolean;
   petFriendly: boolean;
   verificationStatus: string;
-  isDemo: boolean;
   startingRateNpr: number;
   averageRating: number | null;
   reviewCount: number;
@@ -54,7 +53,6 @@ interface TravelListing {
   requirements?: string;
   cancellationPolicy?: string;
   safetyInfo?: string;
-  isDemo: boolean;
 }
 
 interface ItineraryPlan {
@@ -367,7 +365,7 @@ export const ExploreStayPage: React.FC = () => {
               <div className="bg-white rounded-xl border border-[#E7E3DB] p-12 text-center space-y-3">
                 <h3 className="text-lg font-semibold text-[#171717]">No published properties match your filter</h3>
                 <p className="text-sm text-neutral-600 max-w-md mx-auto">
-                  PAHUNO Stay only displays genuine registered hotels and our clearly labeled demonstration sanctuary. Clear filters or register your hotel free.
+                  PAHUNO Stay only displays genuine published properties. Clear your filters or be among the first hotels to list free with 0% commission.
                 </p>
                 <div className="flex justify-center gap-3 pt-2">
                   <button
@@ -432,11 +430,7 @@ export const ExploreStayPage: React.FC = () => {
                             </button>
                           </div>
                           <div className="absolute bottom-3 left-3 text-xs font-medium text-white">
-                            {p.isDemo
-                              ? 'Demonstration Workspace (Not for real bookings)'
-                              : p.verificationStatus === 'verified'
-                                ? 'Verified Hotel'
-                                : 'Pending Verification'}
+                            {p.verificationStatus === 'verified' ? 'Verified Hotel' : 'Pending Verification'}
                           </div>
                         </div>
 
@@ -515,6 +509,22 @@ export const ExploreStayPage: React.FC = () => {
             <p className="text-sm text-neutral-600 max-w-2xl">
               Approved tours, cultural walks, and Himalayan treks published by local partners with 0% PAHUNO launch commission.
             </p>
+            {listings.length === 0 ? (
+              <div className="bg-white rounded-xl border border-[#E7E3DB] p-12 text-center space-y-3">
+                <h3 className="text-lg font-semibold text-[#171717]">No local experiences published yet</h3>
+                <p className="text-sm text-neutral-600 max-w-md mx-auto">
+                  PAHUNO Travel lists only approved local tours, treks, and cultural walks. Register as a Travel Partner to publish experiences with 0% commission.
+                </p>
+                <div className="pt-2">
+                  <Link
+                    to="/register"
+                    className="inline-block px-4 py-2 rounded-lg bg-[#123D32] text-white text-sm font-medium"
+                  >
+                    Register as a Travel Partner
+                  </Link>
+                </div>
+              </div>
+            ) : (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {listings.map((item) => (
                 <div key={item.id} className="bg-white rounded-xl overflow-hidden border border-[#E7E3DB] flex flex-col justify-between">
@@ -558,6 +568,7 @@ export const ExploreStayPage: React.FC = () => {
                 </div>
               ))}
             </div>
+            )}
           </div>
         )}
 

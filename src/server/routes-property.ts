@@ -30,7 +30,7 @@ import {
   aiUsageRecords,
   auditLogs,
 } from '../db/schema.ts';
-import { ensureDemoWorkspace } from '../db/seed.ts';
+import { ensurePlatformDefaults } from '../db/seed.ts';
 import { optionalAuth, requireAuth, type AuthRequest } from '../middleware/auth.ts';
 import {
   authorizePropertyAccess,
@@ -44,21 +44,24 @@ import {
 export const propertyRouter = express.Router();
 
 propertyRouter.use(async (_req, _res, next) => {
-  await ensureDemoWorkspace();
+  await ensurePlatformDefaults();
   next();
 });
 
-// List properties accessible to the user (always includes isolated Demo Workspace option)
+// List real properties accessible to the authenticated user
 propertyRouter.get('/properties', optionalAuth, async (req: AuthRequest, res) => {
   try {
-    const demoProps = await db.select().from(properties).where(eq(properties.isDemo, true));
     if (!req.profile) {
-      res.json({ properties: demoProps });
+      res.json({ properties: [] });
       return;
     }
 
     if (req.profile.role === 'super_admin') {
-      const all = await db.select().from(properties).orderBy(desc(properties.createdAt));
+      const all = await db
+        .select()
+        .from(properties)
+        .where(eq(properties.isDemo, false))
+        .orderBy(desc(properties.createdAt));
       res.json({ properties: all });
       return;
     }
@@ -70,7 +73,10 @@ propertyRouter.get('/properties', optionalAuth, async (req: AuthRequest, res) =>
     const orgIds = ownedOrgs.map((o) => o.id);
 
     const ownedProps = orgIds.length
-      ? await db.select().from(properties).where(inArray(properties.organizationId, orgIds))
+      ? await db
+          .select()
+          .from(properties)
+          .where(and(inArray(properties.organizationId, orgIds), eq(properties.isDemo, false)))
       : [];
 
     const memberLinks = await db
@@ -80,11 +86,14 @@ propertyRouter.get('/properties', optionalAuth, async (req: AuthRequest, res) =>
     const memberPropIds = memberLinks.map((m) => m.propertyId);
 
     const memberProps = memberPropIds.length
-      ? await db.select().from(properties).where(inArray(properties.id, memberPropIds))
+      ? await db
+          .select()
+          .from(properties)
+          .where(and(inArray(properties.id, memberPropIds), eq(properties.isDemo, false)))
       : [];
 
     const map = new Map<string, typeof properties.$inferSelect>();
-    for (const p of [...ownedProps, ...memberProps, ...demoProps]) {
+    for (const p of [...ownedProps, ...memberProps]) {
       map.set(p.id, p);
     }
     res.json({ properties: Array.from(map.values()) });
@@ -113,6 +122,11 @@ propertyRouter.post('/properties', requireAuth, async (req: AuthRequest, res) =>
       latitude: z.number().optional(),
       longitude: z.number().optional(),
       description: z.string().optional(),
+      guestPortalPin: z
+        .string()
+        .trim()
+        .regex(/^[A-Za-z0-9]{4,12}$/, 'Room QR PIN must be 4 to 12 letters or digits.')
+        .optional(),
     });
     const parsed = schema.safeParse(req.body);
     if (!parsed.success) {
@@ -171,6 +185,7 @@ propertyRouter.post('/properties', requireAuth, async (req: AuthRequest, res) =>
         longitude: parsed.data.longitude ?? 85.324,
         description: parsed.data.description || '',
         coverImageUrl: '/src/assets/images/hero_himalayan_hotel_1797170058588.jpg',
+        guestPortalPin: parsed.data.guestPortalPin || '2580',
         verificationStatus: 'pending',
         isPublished: false,
         isDemo: false,
@@ -243,6 +258,7 @@ propertyRouter.patch('/properties/:id', optionalAuth, async (req: AuthRequest, r
       'bookingTerms',
       'wifiName',
       'wifiPassword',
+      'guestPortalPin',
       'breakfastIncluded',
       'petFriendly',
       'familyFriendly',
@@ -252,9 +268,20 @@ propertyRouter.patch('/properties/:id', optionalAuth, async (req: AuthRequest, r
     ] as const;
 
     const patch: Record<string, unknown> = { updatedAt: new Date() };
+    let pinChanged = false;
     for (const key of allowedFields) {
       if (req.body[key] !== undefined) {
-        patch[key] = req.body[key];
+        if (key === 'guestPortalPin') {
+          const pin = String(req.body.guestPortalPin).trim();
+          if (!/^[A-Za-z0-9]{4,12}$/.test(pin)) {
+            res.status(400).json({ error: 'Room QR PIN must be 4 to 12 letters or digits (no spaces).' });
+            return;
+          }
+          patch.guestPortalPin = pin;
+          pinChanged = pin !== auth.property.guestPortalPin;
+        } else {
+          patch[key] = req.body[key];
+        }
       }
     }
 
@@ -263,6 +290,17 @@ propertyRouter.patch('/properties/:id', optionalAuth, async (req: AuthRequest, r
       .set(patch)
       .where(eq(properties.id, auth.property.id))
       .returning();
+
+    if (pinChanged) {
+      await db.insert(auditLogs).values({
+        propertyId: auth.property.id,
+        actorEmail: req.profile?.email || 'owner',
+        action: 'room_qr_pin_updated',
+        entityType: 'property',
+        entityId: auth.property.id,
+        details: { note: 'Hotel-wide Room QR PIN changed; prior guest portal PIN sessions revoked.' },
+      });
+    }
 
     res.json({ property: updated });
   } catch (err) {
@@ -908,7 +946,7 @@ propertyRouter.post('/properties/:id/reservations/:resId/folio', optionalAuth, a
 
     await db.insert(auditLogs).values({
       propertyId: req.params.id,
-      actorEmail: req.profile?.email || 'demo-staff',
+      actorEmail: req.profile?.email || 'staff',
       action: 'folio_charge_added',
       entityType: 'folio_charge',
       entityId: charge.id,

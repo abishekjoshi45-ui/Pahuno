@@ -9,8 +9,8 @@ const STAY_TOKEN_SECRET = process.env['SESSION_SECRET'] || crypto.randomBytes(32
 export interface StaySessionPayload {
   propertyId: string;
   roomId: string;
-  reservationId: string;
-  stayPin: string;
+  reservationId: string | null;
+  pinSnapshot: string;
   exp: number;
 }
 
@@ -46,31 +46,22 @@ export const MANAGER_ROLES = new Set(['super_admin', 'hotel_owner', 'hotel_manag
 export async function authorizePropertyAccess(
   profile: AuthenticatedProfile | undefined,
   propertyId: string,
-  options: { requireFinancial?: boolean; requireManager?: boolean; allowDemoPublic?: boolean } = {},
+  options: { requireFinancial?: boolean; requireManager?: boolean } = {},
 ): Promise<{
   allowed: boolean;
   property?: typeof properties.$inferSelect;
   effectiveRole?: string;
   reason?: string;
 }> {
+  if (!profile) {
+    return { allowed: false, reason: 'Authentication required to access property operations.' };
+  }
+
   const propRows = await db.select().from(properties).where(eq(properties.id, propertyId)).limit(1);
-  if (!propRows.length) {
+  if (!propRows.length || propRows[0].isDemo) {
     return { allowed: false, reason: 'Property not found.' };
   }
   const property = propRows[0];
-
-  // Isolated demonstration workspace allows interactive preview without exposing real customer data
-  if (property.isDemo && options.allowDemoPublic !== false) {
-    return {
-      allowed: true,
-      property,
-      effectiveRole: profile?.role || 'hotel_owner',
-    };
-  }
-
-  if (!profile) {
-    return { allowed: false, reason: 'Authentication required for this property.' };
-  }
 
   if (profile.role === 'super_admin') {
     return { allowed: true, property, effectiveRole: 'super_admin' };

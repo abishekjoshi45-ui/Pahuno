@@ -73,7 +73,7 @@ export const OnboardingPage: React.FC = () => {
   const navigate = useNavigate();
   const { user, properties, refreshProperties, setActivePropertyId, toast } = useApp();
 
-  const existingDraft = properties.find((p) => !p.isDemo && !p.isPublished);
+  const existingDraft = properties.find((p) => !p.isPublished);
   const [step, setStep] = useState<number>(existingDraft?.onboardingStep || 1);
   const [propertyId, setPropertyId] = useState<string>(existingDraft?.id || '');
   const [propertySlug, setPropertySlug] = useState<string>(existingDraft?.slug || '');
@@ -129,6 +129,7 @@ export const OnboardingPage: React.FC = () => {
   });
   const [wifiName, setWifiName] = useState('');
   const [wifiPassword, setWifiPassword] = useState('');
+  const [guestPortalPin, setGuestPortalPin] = useState(existingDraft?.guestPortalPin || '2580');
 
   // Step 6 (AI Knowledge)
   const [kbTitle, setKbTitle] = useState('Breakfast & Dining Hours');
@@ -199,9 +200,6 @@ export const OnboardingPage: React.FC = () => {
               className="w-full py-2.5 px-4 rounded-lg border border-[#E7E3DB] dark:border-neutral-700 text-sm font-medium text-[#171717] dark:text-[#FAF7F0]"
             >
               Sign In to Existing Account
-            </Link>
-            <Link to="/dashboard" className="text-xs text-[#123D32] dark:text-[#D4B477] hover:underline mt-2">
-              Or explore the interactive Demo Workspace first
             </Link>
           </div>
         </div>
@@ -807,9 +805,9 @@ export const OnboardingPage: React.FC = () => {
           {step === 5 && (
             <div className="space-y-5">
               <div>
-                <h2 className="font-serif text-2xl">In-Room Guest Services & Verified Wi-Fi</h2>
+                <h2 className="font-serif text-2xl">In-Room Guest Services, Room QR PIN & Wi-Fi</h2>
                 <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1">
-                  Wi-Fi credentials are only revealed after a guest verifies their active Stay PIN.
+                  Choose one hotel-wide Room QR PIN that unlocks the Guest Portal across all your rooms. You can change this PIN anytime from your dashboard.
                 </p>
               </div>
               <div className="grid sm:grid-cols-2 gap-3">
@@ -828,7 +826,25 @@ export const OnboardingPage: React.FC = () => {
                   </label>
                 ))}
               </div>
-              <div className="grid sm:grid-cols-2 gap-4 pt-2">
+              <div className="p-4 rounded-xl bg-[#FAF7F0] dark:bg-neutral-900 border border-[#E7E3DB] dark:border-neutral-800 space-y-2">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#123D32] dark:text-[#D4B477]">
+                  Hotel-Wide Room QR PIN (4–12 characters) *
+                </label>
+                <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+                  <input
+                    value={guestPortalPin}
+                    onChange={(e) => setGuestPortalPin(e.target.value)}
+                    minLength={4}
+                    maxLength={12}
+                    placeholder="e.g., 2580"
+                    className="w-full sm:w-44 px-3.5 py-2 rounded-lg border border-[#123D32] dark:border-[#D4B477] bg-white dark:bg-[#181B1A] text-sm font-mono font-bold tracking-widest"
+                  />
+                  <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                    Works on every room QR code in your hotel. Give this PIN to checked-in guests at reception to unlock room service, dining, Wi-Fi, and AI concierge.
+                  </p>
+                </div>
+              </div>
+              <div className="grid sm:grid-cols-2 gap-4 pt-1">
                 <div>
                   <label className="block text-xs font-medium mb-1.5">Guest Wi-Fi Network Name (SSID)</label>
                   <input
@@ -855,7 +871,14 @@ export const OnboardingPage: React.FC = () => {
                 <button
                   type="button"
                   disabled={saving}
-                  onClick={() => persistPatch({ servicesConfig, wifiName, wifiPassword }, 6)}
+                  onClick={() => {
+                    const pin = guestPortalPin.trim();
+                    if (!/^[A-Za-z0-9]{4,12}$/.test(pin)) {
+                      toast('Room QR PIN must be 4 to 12 letters or digits (no spaces).', 'error');
+                      return;
+                    }
+                    persistPatch({ servicesConfig, wifiName, wifiPassword, guestPortalPin: pin }, 6);
+                  }}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#123D32] text-[#FAF7F0] text-sm font-semibold"
                 >
                   Save & Continue <ArrowRight className="w-4 h-4" />
@@ -1014,6 +1037,12 @@ export const OnboardingPage: React.FC = () => {
                   <p className="text-xs font-mono text-neutral-600 dark:text-neutral-400">
                     {window.location.origin}/hotel/{propertySlug}
                   </p>
+                  <div className="text-xs pt-1">
+                    <span className="text-neutral-500">Hotel Room QR PIN (all rooms): </span>
+                    <span className="font-mono font-bold text-[#123D32] dark:text-[#D4B477] tracking-wider">
+                      {guestPortalPin}
+                    </span>
+                  </div>
                   <div className="flex flex-wrap gap-2 pt-2">
                     <Link
                       to={`/hotel/${propertySlug}`}

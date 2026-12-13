@@ -95,6 +95,7 @@ export const properties = pgTable(
     bookingTerms: text('booking_terms').default('Valid photo identification required at check-in. All rates in NPR.'),
     wifiName: text('wifi_name').default(''),
     wifiPassword: text('wifi_password').default(''),
+    guestPortalPin: text('guest_portal_pin').notNull().default('2580'),
     currency: text('currency').notNull().default('NPR'),
     timezone: text('timezone').notNull().default('Asia/Kathmandu'),
     breakfastIncluded: boolean('breakfast_included').notNull().default(true),

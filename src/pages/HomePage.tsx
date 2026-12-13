@@ -32,7 +32,6 @@ interface PublicProperty {
   coverImageUrl?: string;
   startingRateNpr: number;
   verificationStatus: string;
-  isDemo: boolean;
   averageRating: number | null;
   reviewCount: number;
   facilities: string[];
@@ -78,23 +77,23 @@ export const HomePage: React.FC = () => {
       role: 'Hotel Management System',
       desc: 'Rooms, reservations, booking calendar, housekeeping, folios, expenses, inventory, and real-time analytics from one database.',
       to: '/dashboard',
-      action: 'Open Demo OS',
+      action: 'Open PAHUNO OS',
     },
     {
       num: '02.',
       name: 'PAHUNO Guest',
       role: 'Zero-Download Room Portal',
       desc: 'Every room receives a unique printable QR card. Guests order food, request towels, or check out right from their mobile browser.',
-      to: '/guest/himalayan-courtyard-demo/demo-room-101',
-      action: 'Try Room 101 Portal',
+      to: '/scan',
+      action: 'Scan Room QR',
     },
     {
       num: '03.',
       name: 'PAHUNO AI',
       role: 'Multilingual Concierge & Voice',
       desc: 'Answers Wi-Fi, dining, and policy questions in Nepali, English, Japanese, Hindi, and more—grounded strictly in your property knowledge base.',
-      to: '/guest/himalayan-courtyard-demo/demo-room-101/assistant',
-      action: 'Test AI Concierge',
+      to: '/features',
+      action: 'Explore AI Concierge',
     },
     {
       num: '04.',
@@ -144,11 +143,11 @@ export const HomePage: React.FC = () => {
     },
     {
       q: 'Do guests have to download an app to use room services?',
-      a: 'Never. Guests scan the room QR card with their phone camera and open the hotel-branded web portal immediately in Safari or Chrome. Stay PIN verification protects room-specific requests and billable orders.',
+      a: 'Never. Guests scan the room QR card with their phone camera and open the hotel-branded web portal immediately in Safari or Chrome. Each hotel sets one Room QR PIN that works across all rooms and can be changed anytime by the owner.',
     },
     {
       q: 'How are real hotels verified on PAHUNO Stay?',
-      a: 'Newly registered properties start in Pending Verification until reviewed by platform administrators. Unverified properties are never presented as verified, and demonstration workspaces are clearly labeled and isolated from real bookings.',
+      a: 'Newly registered properties start in Pending Verification until reviewed by platform administrators. Unverified properties are never presented as verified, and every published listing is backed by a real hotel account.',
     },
   ];
 
@@ -188,10 +187,10 @@ export const HomePage: React.FC = () => {
                   Explore Stays
                 </Link>
                 <Link
-                  to="/dashboard"
+                  to="/scan"
                   className="inline-flex items-center gap-1.5 px-3 py-3 text-sm font-medium text-neutral-700 hover:text-[#123D32] underline underline-offset-4 decoration-[#D4B477]"
                 >
-                  Try Live Demo Workspace
+                  Scan Room QR
                 </Link>
               </div>
             </div>
@@ -239,12 +238,6 @@ export const HomePage: React.FC = () => {
                   >
                     <QrCode className="w-3.5 h-3.5" />
                     Scan Room QR
-                  </Link>
-                  <Link
-                    to="/guest/himalayan-courtyard-demo/demo-room-101"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#FAF7F0] text-[#123D32] text-xs font-semibold hover:bg-white transition-colors whitespace-nowrap"
-                  >
-                    Demo Room 101
                   </Link>
                 </div>
               </div>
@@ -361,18 +354,18 @@ export const HomePage: React.FC = () => {
                     Instant room service without downloading an app
                   </h3>
                   <p className="text-sm text-neutral-600 leading-relaxed">
-                    Every guest room gets a printable QR card pointing to a property-branded mobile web portal. Guests browse digital menus, check Wi-Fi, request extra towels, or submit checkout requests—with stay PIN verification safeguarding billable actions.
+                    Every guest room gets a printable QR card pointing to a property-branded mobile web portal. Guests browse digital menus, check Wi-Fi, request extra towels, or submit checkout requests—protected by your hotel&apos;s single Room QR PIN that you can update anytime.
                   </p>
                   <ul className="space-y-2.5 text-sm text-neutral-700">
                     <li className="flex items-start gap-2.5"><Check className="w-4 h-4 text-[#238B57] mt-0.5 shrink-0" /> One-tap shortcuts for water, towels, cleaning, laundry, taxi, and maintenance</li>
                     <li className="flex items-start gap-2.5"><Check className="w-4 h-4 text-[#238B57] mt-0.5 shrink-0" /> Server-verified menu prices posted directly to Kitchen Display &amp; Guest Folio</li>
-                    <li className="flex items-start gap-2.5"><Check className="w-4 h-4 text-[#238B57] mt-0.5 shrink-0" /> Stay credentials automatically rotate upon checkout</li>
+                    <li className="flex items-start gap-2.5"><Check className="w-4 h-4 text-[#238B57] mt-0.5 shrink-0" /> One hotel-wide Room QR PIN controllable anytime from PAHUNO OS</li>
                   </ul>
                   <Link
-                    to="/guest/himalayan-courtyard-demo/demo-room-101"
+                    to="/scan"
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#123D32] text-[#FAF7F0] text-sm font-medium hover:bg-[#0E3027] transition-colors"
                   >
-                    Open Interactive Room 101 Portal (PIN: 1234)
+                    Scan a Room QR Code
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 </>
@@ -392,10 +385,10 @@ export const HomePage: React.FC = () => {
                     <li className="flex items-start gap-2.5"><Check className="w-4 h-4 text-[#238B57] mt-0.5 shrink-0" /> Automatic translation between international guests and Nepali staff</li>
                   </ul>
                   <Link
-                    to="/guest/himalayan-courtyard-demo/demo-room-101/assistant"
+                    to="/register"
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#123D32] text-[#FAF7F0] text-sm font-medium hover:bg-[#0E3027] transition-colors"
                   >
-                    Try PAHUNO AI Concierge Live
+                    Enable AI Concierge for Your Hotel
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 </>
@@ -418,7 +411,7 @@ export const HomePage: React.FC = () => {
                     to="/dashboard"
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#123D32] text-[#FAF7F0] text-sm font-medium hover:bg-[#0E3027] transition-colors"
                   >
-                    Explore Demo Hotel Dashboard
+                    Open PAHUNO OS Dashboard
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 </>
@@ -452,7 +445,7 @@ export const HomePage: React.FC = () => {
                       {previewTab === 'guest' && (
                         <div className="space-y-3 text-sm">
                           <div className="p-3 rounded-lg bg-white/10">
-                            <div className="font-medium">Welcome to Himalayan Courtyard</div>
+                            <div className="font-medium">Welcome to Your Hotel</div>
                             <div className="text-xs text-[#FAF7F0]/75 mt-1">Scan for instant service · No app required</div>
                           </div>
                           <div className="grid grid-cols-2 gap-2 text-xs">
@@ -497,7 +490,7 @@ export const HomePage: React.FC = () => {
                       )}
                     </div>
                     <div className="pt-4 mt-4 border-t border-white/15 text-xs text-[#FAF7F0]/70">
-                      Powered by PAHUNO · Demonstration content clearly labeled
+                      Powered by PAHUNO · Live PostgreSQL Architecture
                     </div>
                   </div>
                 </div>
@@ -513,7 +506,7 @@ export const HomePage: React.FC = () => {
           <div>
             <div className="text-xs font-medium text-[#123D32] mb-2">PAHUNO Stay Marketplace</div>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#171717]">
-              Discover stays &amp; explore our live demo sanctuary
+              Discover independent hotels &amp; mountain stays
             </h2>
           </div>
           <Link
@@ -549,11 +542,7 @@ export const HomePage: React.FC = () => {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
                   <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-white font-medium">
                     <span>
-                      {prop.isDemo
-                        ? 'Isolated Demo Workspace'
-                        : prop.verificationStatus === 'verified'
-                          ? 'Verified Property'
-                          : 'Pending Verification'}
+                      {prop.verificationStatus === 'verified' ? 'Verified Property' : 'Pending Verification'}
                     </span>
                     <span className="capitalize">{prop.propertyType.replace('_', ' ')}</span>
                   </div>
@@ -738,7 +727,7 @@ export const HomePage: React.FC = () => {
             Bring modern Nepali hospitality to every guest
           </h2>
           <p className="text-sm sm:text-base text-neutral-600 max-w-xl mx-auto">
-            Create your free hotel workspace today, or explore our isolated demonstration sanctuary first.
+            Create your free hotel workspace in minutes, publish your direct booking website, and generate printable QR cards for every room.
           </p>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Link
@@ -749,10 +738,10 @@ export const HomePage: React.FC = () => {
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
-              to="/dashboard"
+              to="/scan"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-[#123D32]/30 bg-white text-[#123D32] text-sm font-semibold hover:bg-[#E7E3DB]/40 transition-colors"
             >
-              Explore Demo Workspace
+              Scan Room QR
             </Link>
           </div>
         </div>

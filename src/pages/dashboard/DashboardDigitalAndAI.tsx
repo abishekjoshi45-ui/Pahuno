@@ -7,6 +7,7 @@ import {
   Copy,
   Download,
   ExternalLink,
+  KeyRound,
   Printer,
   QrCode,
   RefreshCw,
@@ -388,17 +389,26 @@ export const HotelWebsiteBuilderView: React.FC = () => {
 // ================= 4. ROOM QR CODE STUDIO =================
 
 export const QrCodesView: React.FC = () => {
-  const { activeProperty, lang, toast } = useApp();
+  const { activeProperty, refreshProperties, lang, toast } = useApp();
   const [rooms, setRooms] = useState<Array<{ id: string; roomNumber: string; floor: number; qrToken: string; qrActive: boolean }>>([]);
   const [qrMap, setQrMap] = useState<Record<string, string>>({});
   const [qrBaseUrl, setQrBaseUrl] = useState<string>(() => getPublicQrBaseUrl());
   const [scannerOpen, setScannerOpen] = useState(false);
+  const [hotelPin, setHotelPin] = useState(activeProperty?.guestPortalPin || '2580');
+  const [savingPin, setSavingPin] = useState(false);
 
   const load = useCallback(async () => {
     if (!activeProperty) return;
-    const res = await apiFetch(`/api/properties/${activeProperty.id}/rooms`);
-    if (res.ok) {
-      setRooms((await res.json()).rooms || []);
+    const [rRes, dRes] = await Promise.all([
+      apiFetch(`/api/properties/${activeProperty.id}/rooms`),
+      apiFetch(`/api/properties/${activeProperty.id}/dashboard`),
+    ]);
+    if (rRes.ok) {
+      setRooms((await rRes.json()).rooms || []);
+    }
+    if (dRes.ok) {
+      const p = (await dRes.json()).property;
+      if (p?.guestPortalPin) setHotelPin(p.guestPortalPin);
     }
   }, [activeProperty]);
 
@@ -422,6 +432,33 @@ export const QrCodesView: React.FC = () => {
     };
   }, [activeProperty, rooms, qrBaseUrl]);
 
+  const saveHotelPin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!activeProperty) return;
+    const cleaned = hotelPin.trim();
+    if (!/^[A-Za-z0-9]{4,12}$/.test(cleaned)) {
+      toast('Room QR PIN must be 4 to 12 letters or digits (no spaces).', 'error');
+      return;
+    }
+    setSavingPin(true);
+    try {
+      const res = await apiFetch(`/api/properties/${activeProperty.id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ guestPortalPin: cleaned }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        toast(data.error || 'Unable to update Room QR PIN', 'error');
+        return;
+      }
+      setHotelPin(data.property.guestPortalPin);
+      await refreshProperties();
+      toast('Hotel Room QR PIN updated across all rooms. Previous guest PIN sessions revoked.', 'success');
+    } finally {
+      setSavingPin(false);
+    }
+  };
+
   const regenerateQr = async (roomId: string) => {
     if (!activeProperty) return;
     const res = await apiFetch(`/api/properties/${activeProperty.id}/rooms/${roomId}`, {
@@ -437,6 +474,40 @@ export const QrCodesView: React.FC = () => {
   return (
     <DashboardLayout title={t(lang, 'qrCodes')}>
       <div className="space-y-5">
+        {/* Hotel-Wide Single Room QR PIN Control */}
+        <form
+          onSubmit={saveHotelPin}
+          className="p-5 rounded-xl bg-[#123D32] text-[#FAF7F0] flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print"
+        >
+          <div className="space-y-1 max-w-xl">
+            <div className="flex items-center gap-2 text-xs uppercase tracking-wider font-semibold text-[#D4B477]">
+              <KeyRound className="w-4 h-4" /> Single Hotel-Wide Room QR PIN
+            </div>
+            <p className="text-xs text-[#FAF7F0]/80 leading-relaxed">
+              This single PIN unlocks the Guest Room Portal across <strong>all {rooms.length} room QR codes</strong> at {activeProperty?.name}. Share it with checked-in guests at Reception, and change it anytime to instantly revoke older guest sessions.
+            </p>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <input
+              value={hotelPin}
+              onChange={(e) => setHotelPin(e.target.value)}
+              placeholder="e.g., 2580"
+              minLength={4}
+              maxLength={12}
+              required
+              aria-label="Hotel Room QR PIN"
+              className="w-36 px-3.5 py-2.5 rounded-lg bg-white/10 border border-white/20 text-center font-mono text-base font-bold tracking-widest text-[#FAF7F0] placeholder:text-white/40 focus:outline-none focus:border-[#D4B477]"
+            />
+            <button
+              type="submit"
+              disabled={savingPin}
+              className="px-4 py-2.5 rounded-lg bg-[#D4B477] text-[#171717] text-xs font-semibold hover:bg-[#c9a563] disabled:opacity-60 whitespace-nowrap"
+            >
+              {savingPin ? 'Updating...' : 'Update PIN'}
+            </button>
+          </div>
+        </form>
+
         <div className="flex flex-wrap items-center justify-between gap-3 no-print">
           <p className="text-xs text-neutral-500 max-w-xl">
             High-contrast black-on-white QR codes engineered for instant smartphone camera scanning. External phone cameras automatically target the public app URL so guests never hit a login wall.
@@ -695,9 +766,10 @@ export const NotificationsView: React.FC = () => {
 // ================= 7. SETTINGS, TRANSPORT & INTEGRATIONS VIEW =================
 
 export const SettingsView: React.FC = () => {
-  const { activeProperty, lang, toast } = useApp();
+  const { activeProperty, refreshProperties, lang, toast } = useApp();
   const [wifiName, setWifiName] = useState('');
   const [wifiPassword, setWifiPassword] = useState('');
+  const [guestPortalPin, setGuestPortalPin] = useState('2580');
   const [contactPhone, setContactPhone] = useState('');
   const [transportRequests, setTransportRequests] = useState<
     Array<{ id: string; destination: string; pickupDate: string; pickupTime: string; status: string; quotedPriceNpr: number | null }>
@@ -714,6 +786,7 @@ export const SettingsView: React.FC = () => {
       if (p) {
         setWifiName(p.wifiName || '');
         setWifiPassword(p.wifiPassword || '');
+        setGuestPortalPin(p.guestPortalPin || '2580');
         setContactPhone(p.contactPhone || '');
       }
     }
@@ -727,11 +800,22 @@ export const SettingsView: React.FC = () => {
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!activeProperty) return;
+    const cleanedPin = guestPortalPin.trim();
+    if (!/^[A-Za-z0-9]{4,12}$/.test(cleanedPin)) {
+      toast('Room QR PIN must be 4 to 12 letters or digits (no spaces).', 'error');
+      return;
+    }
     const res = await apiFetch(`/api/properties/${activeProperty.id}`, {
       method: 'PATCH',
-      body: JSON.stringify({ wifiName, wifiPassword, contactPhone }),
+      body: JSON.stringify({ wifiName, wifiPassword, guestPortalPin: cleanedPin, contactPhone }),
     });
-    if (res.ok) toast('Property settings saved', 'success');
+    const data = await res.json();
+    if (res.ok) {
+      await refreshProperties();
+      toast('Property settings & Room QR PIN saved', 'success');
+    } else {
+      toast(data.error || 'Could not save settings', 'error');
+    }
   };
 
   const confirmTransport = async (reqId: string) => {
@@ -753,8 +837,25 @@ export const SettingsView: React.FC = () => {
           onSubmit={save}
           className="p-5 rounded-xl bg-white dark:bg-[#181B1A] border border-[#E7E3DB] dark:border-neutral-800 space-y-4"
         >
-          <h2 className="font-serif text-lg">Front Desk & Verified Guest Wi-Fi</h2>
-          <div className="grid sm:grid-cols-3 gap-3">
+          <div>
+            <h2 className="font-serif text-lg">Front Desk, Room QR PIN & Verified Guest Wi-Fi</h2>
+            <p className="text-xs text-neutral-500 mt-0.5">
+              Your hotel&apos;s single Room QR PIN works across all room QR codes and can be changed anytime.
+            </p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label className="block text-xs font-medium mb-1">Hotel Room QR PIN *</label>
+              <input
+                value={guestPortalPin}
+                onChange={(e) => setGuestPortalPin(e.target.value)}
+                minLength={4}
+                maxLength={12}
+                required
+                placeholder="e.g., 2580"
+                className="w-full px-3 py-2 rounded-lg border border-[#123D32] dark:border-[#D4B477] bg-transparent text-sm font-mono font-semibold tracking-wider"
+              />
+            </div>
             <div>
               <label className="block text-xs font-medium mb-1">Front Desk Phone</label>
               <input

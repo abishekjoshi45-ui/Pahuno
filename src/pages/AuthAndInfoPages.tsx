@@ -1,15 +1,17 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ArrowRight, Check, HelpCircle, ShieldCheck } from 'lucide-react';
 import { PublicLayout } from '../components/PublicLayout.tsx';
 import { useApp } from '../context/AppContext.tsx';
-import { apiFetch } from '../lib/firebase.ts';
+import { apiFetch, formatFirebaseAuthError } from '../lib/firebase.ts';
 import { ASSETS } from '../lib/i18n.ts';
 
 // ================= SIGN IN PAGE =================
 export const LoginPage: React.FC = () => {
   const { loginWithGoogle, loginWithEmail, toast } = useApp();
   const navigate = useNavigate();
+  const location = useLocation();
+  const redirectTo = (location.state as { from?: string } | null)?.from || '/dashboard';
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -20,9 +22,9 @@ export const LoginPage: React.FC = () => {
     setLoading(true);
     try {
       await loginWithGoogle();
-      navigate('/dashboard');
+      navigate(redirectTo);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Google Sign-In cancelled or failed.');
+      setError(formatFirebaseAuthError(err));
     } finally {
       setLoading(false);
     }
@@ -34,7 +36,7 @@ export const LoginPage: React.FC = () => {
     setLoading(true);
     try {
       await loginWithEmail(email, password);
-      navigate('/dashboard');
+      navigate(redirectTo);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Sign-in failed');
     } finally {
@@ -118,6 +120,8 @@ export const LoginPage: React.FC = () => {
 export const RegisterPage: React.FC = () => {
   const { registerWithEmail, loginWithGoogle } = useApp();
   const navigate = useNavigate();
+  const location = useLocation();
+  const redirectedFrom = (location.state as { from?: string } | null)?.from;
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -144,6 +148,15 @@ export const RegisterPage: React.FC = () => {
     <PublicLayout>
       <div className="max-w-lg mx-auto px-4 py-14">
         <div className="bg-white rounded-2xl border border-[#E7E3DB] p-8 space-y-6">
+          {redirectedFrom && (
+            <div className="p-3 rounded-lg bg-[#FAF7F0] border border-[#D4B477]/60 text-xs text-[#123D32]">
+              PAHUNO OS is restricted to registered hotel accounts. Create your free account below or{' '}
+              <Link to="/login" state={{ from: redirectedFrom }} className="font-semibold underline">
+                sign in
+              </Link>{' '}
+              to continue.
+            </div>
+          )}
           <div className="space-y-1.5">
             <div className="text-xs font-medium text-[#123D32]">Free at Launch · No Credit Card Required</div>
             <h1 className="font-serif text-3xl font-semibold text-[#171717]">Create your PAHUNO account</h1>
@@ -156,16 +169,20 @@ export const RegisterPage: React.FC = () => {
             type="button"
             disabled={loading}
             onClick={async () => {
+              setError('');
+              setLoading(true);
               try {
                 await loginWithGoogle();
-                navigate('/onboarding');
+                navigate(role === 'hotel_owner' ? '/onboarding' : '/explore');
               } catch (err) {
-                setError(err instanceof Error ? err.message : 'Google Sign-In failed');
+                setError(formatFirebaseAuthError(err));
+              } finally {
+                setLoading(false);
               }
             }}
-            className="w-full py-2.5 px-4 rounded-lg border border-[#E7E3DB] bg-[#FAF7F0] hover:bg-[#E7E3DB]/50 text-sm font-semibold text-[#171717]"
+            className="w-full py-2.5 px-4 rounded-lg border border-[#E7E3DB] bg-[#FAF7F0] hover:bg-[#E7E3DB]/50 text-sm font-semibold text-[#171717] disabled:opacity-50"
           >
-            Continue with Google
+            {loading ? 'Connecting to Google...' : 'Continue with Google'}
           </button>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -410,8 +427,8 @@ export const ForHotelsPage: React.FC = () => (
             <Link to="/register" className="px-6 py-3 rounded-lg bg-[#123D32] text-[#FAF7F0] text-sm font-semibold">
               Register Your Hotel Free
             </Link>
-            <Link to="/dashboard" className="px-6 py-3 rounded-lg border border-[#E7E3DB] bg-white text-sm font-semibold">
-              Explore Demo Dashboard
+            <Link to="/login" className="px-6 py-3 rounded-lg border border-[#E7E3DB] bg-white text-sm font-semibold">
+              Sign In to PAHUNO OS
             </Link>
           </div>
         </div>
@@ -561,7 +578,7 @@ export const HelpCenterPage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
             ['Getting Started & Onboarding', 'Complete the 8-step hotel wizard to create rooms, branding, AI knowledge, and publish your website.'],
-            ['Room QR Codes & Guest PINs', 'Download PNG or printable cards from PAHUNO OS → QR Codes. Guests verify with their reservation Stay PIN (Demo Room 101 PIN: 1234).'],
+            ['Room QR Codes & Hotel Room PIN', 'Download PNG or printable cards from PAHUNO OS → QR Codes. Set one hotel-wide Room QR PIN that works across all rooms and change it anytime.'],
             ['Digital Menu & Kitchen Display', 'Add dishes in Restaurant, toggle vegetarian/allergen notes, and open Kitchen Display on a tablet for real-time ticket updates.'],
             ['Reservations & Double-Booking Guard', 'Direct bookings check live bookable room inventory inside a PostgreSQL transaction to prevent overbooking.'],
             ['AI Concierge & Knowledge Base', 'Add Wi-Fi, breakfast hours, and local transport rates to Knowledge Base. AI answers strictly from your hotel data.'],

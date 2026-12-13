@@ -41,7 +41,6 @@ interface GuestPortalPayload {
     checkInTime: string;
     checkOutTime: string;
     currency: string;
-    isDemo: boolean;
   };
   room: {
     id: string;
@@ -52,9 +51,9 @@ interface GuestPortalPayload {
   verified: boolean;
   stay: {
     guestName: string;
-    reservationCode: string;
-    checkInDate: string;
-    checkOutDate: string;
+    reservationCode: string | null;
+    checkInDate: string | null;
+    checkOutDate: string | null;
     checkoutRequested: boolean;
     wifiName: string;
     wifiPassword: string;
@@ -121,7 +120,7 @@ const SERVICE_SHORTCUTS = [
 type TabKey = 'home' | 'services' | 'dining' | 'assistant' | 'explore' | 'requests';
 
 export const GuestPortalPage: React.FC<{ initialTab?: TabKey }> = ({ initialTab = 'home' }) => {
-  const { propertySlug = 'himalayan-courtyard-demo', roomToken = 'demo-room-101' } = useParams();
+  const { propertySlug = '', roomToken = '' } = useParams();
   const { toast } = useApp();
 
   const [tab, setTab] = useState<TabKey>(initialTab);
@@ -242,7 +241,7 @@ export const GuestPortalPage: React.FC<{ initialTab?: TabKey }> = ({ initialTab 
 
   const submitServiceRequest = async (category: string, message: string) => {
     if (!stayToken) {
-      toast('Please verify your Stay PIN above to submit room requests.', 'info');
+      toast('Please enter the hotel Room PIN above to submit room requests.', 'info');
       setTab('home');
       return;
     }
@@ -281,7 +280,7 @@ export const GuestPortalPage: React.FC<{ initialTab?: TabKey }> = ({ initialTab 
 
   const placeOrder = async () => {
     if (!stayToken) {
-      toast('Verify your Stay PIN first before placing billable dining orders.', 'info');
+      toast('Enter the hotel Room PIN first before placing billable dining orders.', 'info');
       setTab('home');
       return;
     }
@@ -536,7 +535,6 @@ export const GuestPortalPage: React.FC<{ initialTab?: TabKey }> = ({ initialTab 
               <div className="font-serif text-lg sm:text-xl leading-tight">{data.property.name}</div>
               <div className="text-xs text-[#D4B477]">
                 Room {data.room.roomNumber} · {data.room.roomTypeName}
-                {data.property.isDemo ? ' · Demo Room' : ''}
               </div>
             </div>
           </div>
@@ -602,22 +600,17 @@ export const GuestPortalPage: React.FC<{ initialTab?: TabKey }> = ({ initialTab 
             className="p-4 sm:p-5 rounded-xl bg-white dark:bg-[#181B1A] border border-[#D4B477] flex flex-wrap items-center justify-between gap-4"
           >
             <div>
-              <div className="font-serif text-base font-semibold">Verify Your Active Stay to Unlock Room Service & Wi-Fi</div>
+              <div className="font-serif text-base font-semibold">Enter Hotel Room PIN to Unlock Room Service &amp; Wi-Fi</div>
               <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-0.5">
-                Enter your 4-digit Stay PIN or Reservation Code from check-in.
-                {data.property.isDemo && (
-                  <span className="ml-1 font-mono font-semibold text-[#123D32] dark:text-[#D4B477]">
-                    Demo Room 101 PIN: 1234
-                  </span>
-                )}
+                Enter the Room PIN provided by hotel reception (or your reservation code).
               </p>
             </div>
             <div className="flex gap-2 w-full sm:w-auto">
               <input
                 value={pinInput}
                 onChange={(e) => setPinInput(e.target.value)}
-                placeholder={data.property.isDemo ? 'Enter 1234' : '4-digit PIN'}
-                className="flex-1 sm:w-36 px-3 py-2 rounded-lg border border-[#E7E3DB] dark:border-neutral-700 bg-transparent text-sm font-mono"
+                placeholder="Enter Room PIN"
+                className="flex-1 sm:w-40 px-3 py-2 rounded-lg border border-[#E7E3DB] dark:border-neutral-700 bg-transparent text-sm font-mono"
               />
               <button
                 type="submit"
@@ -709,24 +702,30 @@ export const GuestPortalPage: React.FC<{ initialTab?: TabKey }> = ({ initialTab 
                   </div>
                 ) : (
                   <p className="text-xs text-neutral-500">
-                    Wi-Fi credentials are protected and unlock immediately once you enter your 4-digit Stay PIN above.
+                    Wi-Fi credentials are protected and unlock immediately once you enter the hotel Room PIN above.
                   </p>
                 )}
               </div>
 
               {data.stay && (
                 <div className="p-5 rounded-xl bg-[#123D32] text-[#FAF7F0] space-y-3">
-                  <div className="text-xs text-[#D4B477] font-mono">{data.stay.reservationCode}</div>
+                  <div className="text-xs text-[#D4B477] font-mono">
+                    {data.stay.reservationCode || `Room ${data.room.roomNumber} Verified`}
+                  </div>
                   <div className="font-serif text-xl">{data.stay.guestName}</div>
-                  <div className="text-xs text-white/75 font-mono">
-                    {data.stay.checkInDate} → {data.stay.checkOutDate}
-                  </div>
-                  <div className="pt-3 border-t border-white/15 flex items-center justify-between text-sm">
-                    <span>Current Folio Balance</span>
-                    <span className="font-mono font-semibold text-[#D4B477]">
-                      {formatNpr(data.stay.folio.balanceDueNpr)}
-                    </span>
-                  </div>
+                  {data.stay.checkInDate && data.stay.checkOutDate && (
+                    <div className="text-xs text-white/75 font-mono">
+                      {data.stay.checkInDate} → {data.stay.checkOutDate}
+                    </div>
+                  )}
+                  {(data.stay.reservationCode || data.stay.folio.totalChargesNpr > 0) && (
+                    <div className="pt-3 border-t border-white/15 flex items-center justify-between text-sm">
+                      <span>Current Folio Balance</span>
+                      <span className="font-mono font-semibold text-[#D4B477]">
+                        {formatNpr(data.stay.folio.balanceDueNpr)}
+                      </span>
+                    </div>
+                  )}
                   <button
                     type="button"
                     disabled={data.stay.checkoutRequested}
@@ -1096,7 +1095,7 @@ export const GuestPortalPage: React.FC<{ initialTab?: TabKey }> = ({ initialTab 
               <div className="p-5 rounded-xl bg-white dark:bg-[#181B1A] border border-[#E7E3DB] dark:border-neutral-800 space-y-3">
                 <h2 className="font-serif text-lg">Live Requests & Dining Orders</h2>
                 {!data.stay ? (
-                  <p className="text-xs text-neutral-500">Verify your Stay PIN to track live requests and orders.</p>
+                  <p className="text-xs text-neutral-500">Enter the hotel Room PIN above to track live requests and orders.</p>
                 ) : (
                   <div className="space-y-3">
                     {data.stay.orders.map((o) => (

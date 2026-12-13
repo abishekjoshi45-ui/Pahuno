@@ -19,15 +19,15 @@ import {
   notifications,
   supportTickets,
 } from '../db/schema.ts';
-import { ensureDemoWorkspace } from '../db/seed.ts';
+import { ensurePlatformDefaults } from '../db/seed.ts';
 import { optionalAuth, requireAuth, signLocalToken, type AuthRequest } from '../middleware/auth.ts';
 import { calculateNights, datesOverlap, generateReservationCode, generateStayPin } from './access.ts';
 
 export const publicRouter = express.Router();
 
-// Ensure isolated demo workspace exists on first public access
+// Ensure baseline platform settings exist on startup
 publicRouter.use(async (_req, _res, next) => {
-  await ensureDemoWorkspace();
+  await ensurePlatformDefaults();
   next();
 });
 
@@ -198,14 +198,13 @@ publicRouter.get('/public/properties', async (req, res) => {
   try {
     const q = String(req.query['q'] || '').trim().toLowerCase();
     const propertyType = String(req.query['type'] || '').trim();
-    const includeDemo = req.query['includeDemo'] !== 'false';
     const maxPrice = Number(req.query['maxPrice'] || 0);
     const breakfastOnly = req.query['breakfast'] === 'true';
 
     const allProps = await db
       .select()
       .from(properties)
-      .where(eq(properties.isPublished, true))
+      .where(and(eq(properties.isPublished, true), eq(properties.isDemo, false)))
       .orderBy(desc(properties.verificationStatus), desc(properties.createdAt));
 
     const propIds = allProps.map((p) => p.id);
@@ -220,7 +219,6 @@ publicRouter.get('/public/properties', async (req, res) => {
       : [];
 
     const enriched = allProps
-      .filter((p) => (includeDemo ? true : !p.isDemo))
       .map((p) => {
         const pTypes = allRoomTypes.filter((rt) => rt.propertyId === p.id);
         const minRate = pTypes.length ? Math.min(...pTypes.map((t) => t.baseRateNpr)) : 0;
@@ -250,7 +248,6 @@ publicRouter.get('/public/properties', async (req, res) => {
           petFriendly: p.petFriendly,
           currency: p.currency,
           verificationStatus: p.verificationStatus,
-          isDemo: p.isDemo,
           startingRateNpr: minRate,
           roomTypeCount: pTypes.length,
           reviewCount: pReviews.length,
@@ -281,7 +278,7 @@ publicRouter.get('/public/properties/:slug', async (req, res) => {
   try {
     const slug = req.params.slug;
     const propRows = await db.select().from(properties).where(eq(properties.slug, slug)).limit(1);
-    if (!propRows.length || !propRows[0].isPublished) {
+    if (!propRows.length || !propRows[0].isPublished || propRows[0].isDemo) {
       res.status(404).json({ error: 'Hotel website not found or unpublished.' });
       return;
     }
@@ -332,7 +329,6 @@ publicRouter.get('/public/properties/:slug', async (req, res) => {
         timezone: p.timezone,
         breakfastIncluded: p.breakfastIncluded,
         verificationStatus: p.verificationStatus,
-        isDemo: p.isDemo,
       },
       roomTypes: pRoomTypes.map((rt) => ({
         ...rt,
@@ -379,14 +375,8 @@ publicRouter.post('/public/reservations', optionalAuth, async (req: AuthRequest,
 
     const result = await db.transaction(async (tx) => {
       const [prop] = await tx.select().from(properties).where(eq(properties.id, data.propertyId)).limit(1);
-      if (!prop || !prop.isPublished) {
+      if (!prop || !prop.isPublished || prop.isDemo) {
         throw Object.assign(new Error('Property is not available for public booking.'), { statusCode: 404 });
-      }
-      if (prop.isDemo) {
-        throw Object.assign(
-          new Error('Real public bookings are disabled in the Demonstration Workspace. Register your own hotel free to accept live direct reservations.'),
-          { statusCode: 400 },
-        );
       }
 
       const [rt] = await tx
@@ -614,7 +604,7 @@ publicRouter.get('/public/travel', async (_req, res) => {
     const listings = await db
       .select()
       .from(travelListings)
-      .where(eq(travelListings.isApproved, true))
+      .where(and(eq(travelListings.isApproved, true), eq(travelListings.isDemo, false)))
       .orderBy(desc(travelListings.createdAt));
     res.json({ listings });
   } catch (err) {
@@ -661,9 +651,7 @@ publicRouter.post('/public/travel/:id/book', async (req, res) => {
 
     res.status(201).json({
       booking,
-      notice: listing.isDemo
-        ? 'Demo booking request recorded in isolated demo mode. No real charge was processed.'
-        : 'Booking request submitted with 0% PAHUNO commission. The tour provider will confirm availability directly.',
+      notice: 'Booking request submitted with 0% PAHUNO commission. The tour provider will confirm availability directly.',
     });
   } catch (err) {
     console.error('Travel booking error:', err);

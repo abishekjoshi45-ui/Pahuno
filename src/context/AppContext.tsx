@@ -24,7 +24,7 @@ export interface PropertySummary {
   country: string;
   isPublished: boolean;
   verificationStatus: string;
-  isDemo: boolean;
+  guestPortalPin?: string;
   onboardingStep: number;
   coverImageUrl?: string | null;
 }
@@ -109,9 +109,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setProperties(list);
       setActivePropertyIdState((current) => {
         if (current && list.some((p) => p.id === current)) return current;
-        const nonDemo = list.find((p) => !p.isDemo);
-        const chosen = (nonDemo || list[0])?.id || '';
+        const chosen = list[0]?.id || '';
         if (chosen) localStorage.setItem('pahuno_active_prop', chosen);
+        else localStorage.removeItem('pahuno_active_prop');
         return chosen;
       });
       return list;

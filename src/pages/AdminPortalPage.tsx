@@ -37,7 +37,6 @@ interface AdminOverviewData {
     country: string;
     verificationStatus: string;
     isPublished: boolean;
-    isDemo: boolean;
   }>;
   users: Array<{ id: string; email: string; fullName: string; role: string; isActive: boolean }>;
   reviews: Array<{ id: string; guestName: string; overallRating: number; comment: string; status: string }>;
@@ -265,9 +264,7 @@ export const AdminPortalPage: React.FC<{ initialSection?: AdminSection }> = ({ i
             {data.properties.map((p) => (
               <div key={p.id} className="p-4 flex flex-wrap items-center justify-between gap-3 text-sm">
                 <div>
-                  <div className="font-medium">
-                    {p.name} {p.isDemo && <span className="text-xs text-[#D97706]">(Isolated Demo)</span>}
-                  </div>
+                  <div className="font-medium">{p.name}</div>
                   <div className="text-xs text-neutral-500">
                     /hotel/{p.slug} · {p.district}, {p.country} · Status: <strong className="capitalize">{p.verificationStatus}</strong>
                   </div>
